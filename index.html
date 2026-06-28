@@ -1,0 +1,3741 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>n3x0s :: terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&family=Cinzel:wght@400;600&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --black: #050510;
+        --bg1: #080818;
+        --bg2: #0c0c22;
+        --bg3: #10102e;
+        --bgw: rgba(16, 16, 46, 0.92);
+
+        --blue: #4455ff;
+        --blue2: #6677ff;
+        --blue3: #99aaff;
+        --bluefx: #2233cc;
+        --cyan: #00ccff;
+        --cyan2: #44ddff;
+        --cyan3: #88eeff;
+        --cyandim: #003344;
+        --purple: #9933ff;
+        --purple2: #bb55ff;
+        --purple3: #dd88ff;
+        --purpledim: #220044;
+        --pink: #ff33cc;
+        --pink2: #ff66dd;
+        --pink3: #ffaaee;
+        --pinkdim: #330022;
+        --holo: #aaddff;
+        --text: #cce0ff;
+        --text2: #6677aa;
+        --text3: #2a3060;
+        --mono: "Share Tech Mono", monospace;
+        --vt: "VT323", monospace;
+        --serif: "Cinzel", serif;
+        --pixel: "Press Start 2P", monospace;
+
+        --win-bar: 20px;
+        --radius-w: 6px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--black);
+        font-family: var(--mono);
+        color: var(--text);
+        cursor: none;
+        user-select: none;
+      }
+
+      /* ── CURSOR ── */
+      #cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        pointer-events: none;
+        width: 18px;
+        height: 18px;
+        border: 1.5px solid var(--cyan);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.12s,
+          height 0.12s,
+          border-color 0.12s,
+          background 0.12s;
+        mix-blend-mode: screen;
+      }
+      #cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        pointer-events: none;
+        width: 4px;
+        height: 4px;
+        background: var(--cyan);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.1s;
+      }
+      body.dragging #cursor {
+        width: 28px;
+        height: 28px;
+        border-color: var(--purple2);
+        background: rgba(153, 51, 255, 0.12);
+      }
+
+      /* ── DESKTOP ── */
+      #desktop {
+        position: fixed;
+        inset: 0;
+        background: var(--black);
+        overflow: hidden;
+      }
+      #desktop::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent 0px,
+          transparent 3px,
+          rgba(0, 0, 0, 0.18) 3px,
+          rgba(0, 0, 0, 0.18) 4px
+        );
+        pointer-events: none;
+      }
+      #desktop::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 256px 256px;
+        opacity: 0.5;
+        pointer-events: none;
+        animation: grain 1.6s steps(2) infinite;
+      }
+      @keyframes grain {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        33% {
+          transform: translate(-2px, 1px);
+        }
+        66% {
+          transform: translate(2px, -1px);
+        }
+      }
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(68, 85, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(68, 85, 255, 0.04) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .ascii-overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        opacity: 0.2;
+        pointer-events: none;
+        mix-blend-mode: screen;
+        filter: invert(1) contrast(1.15);
+      }
+
+      /* ── TASKBAR ── */
+      #taskbar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 42px;
+        background: rgba(8, 8, 24, 0.95);
+        border-top: 1px solid rgba(68, 85, 255, 0.3);
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        gap: 8px;
+        z-index: 100;
+        backdrop-filter: blur(8px);
+      }
+      .tb-logo {
+        font-family: var(--serif);
+        font-size: 12px;
+        color: var(--blue3);
+        letter-spacing: 3px;
+        margin-right: 12px;
+        padding-right: 12px;
+        border-right: 1px solid var(--text3);
+        white-space: nowrap;
+      }
+      .tb-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--text2);
+        border: 1px solid transparent;
+        background: transparent;
+        cursor: none;
+        border-radius: 3px;
+        transition: all 0.15s;
+        white-space: nowrap;
+      }
+      .tb-btn:hover {
+        color: var(--cyan);
+        border-color: var(--cyandim);
+        background: rgba(0, 204, 255, 0.06);
+      }
+      .tb-btn.active {
+        color: var(--cyan2);
+        border-color: rgba(0, 204, 255, 0.3);
+        background: rgba(0, 204, 255, 0.1);
+      }
+      .tb-btn .dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: currentColor;
+        flex-shrink: 0;
+      }
+      .tb-right {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .tb-clock {
+        font-family: var(--vt);
+        font-size: 18px;
+        color: var(--blue3);
+        letter-spacing: 2px;
+      }
+      .tb-status {
+        font-size: 9px;
+        color: var(--text3);
+        letter-spacing: 1px;
+      }
+
+      /* ── WINDOW BASE ── */
+      .win {
+        position: absolute;
+        background: var(--bgw);
+        border: 1px solid rgba(68, 85, 255, 0.35);
+        border-radius: var(--radius-w);
+        box-shadow:
+          0 0 0 1px rgba(68, 85, 255, 0.15),
+          0 8px 32px rgba(0, 0, 0, 0.7),
+          0 0 60px rgba(68, 85, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        min-width: 280px;
+        min-height: 200px;
+        transition: box-shadow 0.15s;
+        backdrop-filter: blur(12px);
+        overflow: hidden;
+      }
+      .win.focused {
+        border-color: rgba(100, 120, 255, 0.55);
+        box-shadow:
+          0 0 0 1px rgba(100, 120, 255, 0.25),
+          0 12px 48px rgba(0, 0, 0, 0.8),
+          0 0 80px rgba(68, 85, 255, 0.15);
+      }
+      .win.minimized {
+        display: none;
+      }
+
+      .win-bar {
+        display: flex;
+        align-items: center;
+        height: 30px;
+        flex-shrink: 0;
+        padding: 0 10px;
+        background: rgba(12, 12, 34, 0.9);
+        border-bottom: 1px solid rgba(68, 85, 255, 0.25);
+        cursor: grab;
+        gap: 8px;
+      }
+      .win-bar:active {
+        cursor: grabbing;
+      }
+      .win-btns {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+      .win-btn {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        cursor: none;
+        flex-shrink: 0;
+        border: none;
+        outline: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8px;
+        color: transparent;
+        transition: filter 0.1s;
+      }
+      .win-btn:hover {
+        filter: brightness(1.3);
+        color: rgba(0, 0, 0, 0.5);
+      }
+      .win-close {
+        background: #ff4466;
+      }
+      .win-min {
+        background: #ffcc00;
+      }
+      .win-max {
+        background: #44ff88;
+      }
+      .win-title {
+        flex: 1;
+        text-align: center;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: var(--text2);
+        pointer-events: none;
+      }
+      .win-body {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(68, 85, 255, 0.4) transparent;
+      }
+      .win-body::-webkit-scrollbar {
+        width: 4px;
+      }
+      .win-body::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .win-body::-webkit-scrollbar-thumb {
+        background: rgba(68, 85, 255, 0.4);
+        border-radius: 2px;
+      }
+      .win-resize {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 14px;
+        height: 14px;
+        cursor: nwse-resize;
+        opacity: 0.4;
+      }
+      .win-resize::before,
+      .win-resize::after {
+        content: "";
+        position: absolute;
+        right: 3px;
+        bottom: 3px;
+        background: var(--blue3);
+        border-radius: 1px;
+      }
+      .win-resize::before {
+        width: 1px;
+        height: 8px;
+      }
+      .win-resize::after {
+        width: 8px;
+        height: 1px;
+      }
+
+      /* ── MAIN WINDOW SIDEBAR ── */
+      .sb-wrap {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        height: 100%;
+      }
+      .sidebar {
+        border-right: 1px solid rgba(68, 85, 255, 0.2);
+        background: rgba(8, 8, 24, 0.6);
+        display: flex;
+        flex-direction: column;
+      }
+      .sb-top {
+        padding: 18px 14px 14px;
+        border-bottom: 1px solid rgba(68, 85, 255, 0.2);
+      }
+      .sb-avatar-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .sb-avatar {
+        width: 38px;
+        height: 38px;
+        border: 1.5px solid rgba(153, 51, 255, 0.6);
+        background: rgba(34, 0, 68, 0.8);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--serif);
+        font-size: 16px;
+        color: var(--purple2);
+        flex-shrink: 0;
+        box-shadow:
+          0 0 12px rgba(153, 51, 255, 0.3),
+          inset 0 0 8px rgba(153, 51, 255, 0.1);
+      }
+      .sb-name {
+        font-size: 13px;
+        color: var(--purple2);
+      }
+      .sb-sub {
+        font-size: 9px;
+        color: var(--text3);
+        letter-spacing: 2px;
+        margin-top: 2px;
+      }
+      .sb-prompt {
+        font-size: 10px;
+        color: var(--text3);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .sb-prompt .kw {
+        color: var(--cyan2);
+      }
+      .sb-nav {
+        padding: 12px 8px;
+        flex: 1;
+        overflow-y: auto;
+      }
+      .sb-sec {
+        font-size: 8px;
+        color: var(--text3);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 0 6px;
+        margin: 12px 0 5px;
+      }
+      .sb-sec:first-child {
+        margin-top: 0;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 8px;
+        font-size: 11px;
+        color: var(--text2);
+        border: 1px solid transparent;
+        border-radius: 3px;
+        margin-bottom: 1px;
+        cursor: none;
+        transition: all 0.12s;
+      }
+      .nav-item:hover {
+        color: var(--cyan2);
+        border-color: rgba(0, 204, 255, 0.2);
+        background: rgba(0, 204, 255, 0.04);
+      }
+      .nav-item.active {
+        color: var(--cyan);
+        border-color: rgba(0, 204, 255, 0.3);
+        background: rgba(0, 204, 255, 0.08);
+      }
+      .nav-item.page-rpg {
+        color: var(--purple2);
+      }
+      .nav-item.page-rpg:hover {
+        color: var(--purple3);
+        border-color: rgba(153, 51, 255, 0.3);
+        background: rgba(153, 51, 255, 0.08);
+      }
+      .nav-item.page-jam {
+        color: var(--pink2);
+      }
+      .nav-item.page-jam:hover {
+        color: var(--pink3);
+        border-color: rgba(255, 51, 204, 0.3);
+        background: rgba(255, 51, 204, 0.06);
+      }
+      .nav-prompt {
+        font-size: 11px;
+        color: var(--text3);
+        flex-shrink: 0;
+      }
+      .nav-item.active .nav-prompt {
+        color: var(--cyan2);
+      }
+      .sb-footer {
+        padding: 10px 14px;
+        border-top: 1px solid rgba(68, 85, 255, 0.2);
+      }
+      .sb-stat {
+        display: flex;
+        justify-content: space-between;
+        font-size: 9px;
+        margin-bottom: 4px;
+      }
+      .sb-stat-k {
+        color: var(--text3);
+      }
+      .sb-stat-v {
+        color: var(--cyan2);
+      }
+      .sb-stat-v.p {
+        color: var(--purple2);
+      }
+      .sb-stat-v.g {
+        color: #ffcc44;
+      }
+
+      /* ── MAIN CONTENT AREA ── */
+      .main-area {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .main-topbar {
+        height: 32px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        background: rgba(8, 8, 24, 0.8);
+        border-bottom: 1px solid rgba(68, 85, 255, 0.2);
+        font-size: 9px;
+      }
+      .path-text {
+        color: var(--text3);
+      }
+      .path-text .kw {
+        color: var(--blue3);
+      }
+      .path-text .sep {
+        color: var(--text3);
+        margin: 0 3px;
+      }
+      .tb-ts {
+        color: rgba(255, 204, 68, 0.7);
+      }
+      .main-body {
+        padding: 18px 20px;
+        overflow-y: auto;
+        flex: 1;
+      }
+      .page-section {
+        display: none;
+      }
+      .page-section.active {
+        display: block;
+      }
+      .sec-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .sec-title {
+        font-family: var(--serif);
+        font-size: 11px;
+        color: var(--cyan);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .sec-line {
+        flex: 1;
+        height: 1px;
+        background: rgba(68, 85, 255, 0.2);
+      }
+      .sec-tag {
+        font-size: 8px;
+        color: var(--blue3);
+        border: 1px solid rgba(68, 85, 255, 0.3);
+        padding: 2px 8px;
+        background: rgba(68, 85, 255, 0.1);
+        white-space: nowrap;
+        letter-spacing: 1px;
+      }
+
+      /* ── CARDS (jogos/misc) ── */
+      .card {
+        background: rgba(12, 12, 34, 0.7);
+        border: 1px solid rgba(68, 85, 255, 0.2);
+        padding: 12px 14px;
+        margin-bottom: 8px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: start;
+        border-radius: 4px;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+        cursor: none;
+      }
+      .card:hover {
+        border-color: rgba(68, 85, 255, 0.45);
+        background: rgba(16, 16, 50, 0.8);
+      }
+      .card-cat {
+        font-size: 8px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .cat-web {
+        color: var(--cyan2);
+      }
+      .cat-pwn {
+        color: var(--pink2);
+      }
+      .cat-cry {
+        color: #ffcc44;
+      }
+      .cat-rev {
+        color: var(--purple3);
+      }
+      .cat-misc {
+        color: var(--blue3);
+      }
+      .card-title {
+        font-size: 12px;
+        color: var(--text);
+        margin-bottom: 5px;
+        line-height: 1.5;
+      }
+      .card-meta {
+        font-size: 9px;
+        color: var(--text3);
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        font-size: 9px;
+        padding: 3px 7px;
+        letter-spacing: 1px;
+        white-space: nowrap;
+        border-radius: 2px;
+        align-self: center;
+      }
+      .pill-h {
+        color: #ff4466;
+        border: 1px solid #550020;
+        background: #1a0010;
+      }
+      .pill-m {
+        color: #ffcc44;
+        border: 1px solid #664400;
+        background: #1a1000;
+      }
+      .pill-e {
+        color: var(--cyan2);
+        border: 1px solid rgba(0, 204, 255, 0.3);
+        background: rgba(0, 204, 255, 0.08);
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .stat-box {
+        background: rgba(12, 12, 34, 0.7);
+        border: 1px solid rgba(68, 85, 255, 0.2);
+        padding: 12px 10px;
+        text-align: center;
+        border-radius: 4px;
+      }
+      .stat-n {
+        font-family: var(--serif);
+        font-size: 22px;
+      }
+      .stat-n.c {
+        color: var(--cyan);
+      }
+      .stat-n.p {
+        color: var(--purple2);
+      }
+      .stat-n.b {
+        color: var(--blue3);
+      }
+      .stat-l {
+        font-size: 8px;
+        color: var(--text3);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-top: 3px;
+      }
+      .term-line {
+        margin-top: 16px;
+        padding: 8px 10px;
+        background: rgba(8, 8, 24, 0.8);
+        border: 1px solid rgba(68, 85, 255, 0.2);
+        border-radius: 3px;
+        font-size: 10px;
+        color: var(--text3);
+      }
+      .term-line .kw {
+        color: var(--blue3);
+      }
+      .term-line .str {
+        color: var(--cyan2);
+      }
+      .term-line .g {
+        color: #ffcc44;
+      }
+
+      /* studies */
+      .study-entry {
+        display: flex;
+        gap: 12px;
+        border-left: 2px solid rgba(68, 85, 255, 0.3);
+        padding: 0 0 16px 14px;
+        margin-bottom: 0;
+        position: relative;
+      }
+      .study-entry::before {
+        content: "";
+        position: absolute;
+        left: -4px;
+        top: 6px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--blue);
+        box-shadow: 0 0 8px var(--blue);
+      }
+      .study-date {
+        font-size: 9px;
+        color: var(--text3);
+        white-space: nowrap;
+        padding-top: 1px;
+        min-width: 70px;
+      }
+      .study-title {
+        font-size: 12px;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+      .study-topic {
+        font-size: 9px;
+        color: var(--blue3);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .study-desc {
+        font-size: 10px;
+        color: var(--text2);
+        line-height: 1.6;
+      }
+
+      /* about */
+      .about-block {
+        background: rgba(12, 12, 34, 0.7);
+        border: 1px solid rgba(68, 85, 255, 0.2);
+        padding: 16px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+      }
+      .about-title {
+        font-size: 10px;
+        color: var(--cyan);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .about-text {
+        font-size: 11px;
+        color: var(--text2);
+        line-height: 1.8;
+      }
+      .about-text .hl {
+        color: var(--cyan2);
+      }
+      .about-text .hlp {
+        color: var(--purple2);
+      }
+      .about-text .hlk {
+        color: var(--pink2);
+      }
+
+      .links-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .link-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        background: rgba(12, 12, 34, 0.7);
+        border: 1px solid rgba(68, 85, 255, 0.2);
+        border-radius: 4px;
+        font-size: 11px;
+        color: var(--text2);
+        text-decoration: none;
+        cursor: none;
+        transition: all 0.12s;
+      }
+      .link-item:hover {
+        color: var(--cyan2);
+        border-color: rgba(0, 204, 255, 0.3);
+      }
+      .link-icon {
+        font-size: 15px;
+      }
+
+      /* blink */
+      .blink {
+        animation: blink 1.1s step-end infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* floating terminal */
+      .term-win-body {
+        padding: 12px 16px;
+        font-size: 11px;
+        line-height: 1.8;
+      }
+      .term-line-t {
+        color: var(--text3);
+      }
+      .term-line-t .p {
+        color: var(--purple2);
+      }
+      .term-line-t .c {
+        color: var(--cyan2);
+      }
+      .term-line-t .g {
+        color: #ffcc44;
+      }
+      .term-line-t .kw {
+        color: var(--blue3);
+      }
+      .term-cmd {
+        color: var(--text);
+      }
+      .term-out {
+        color: var(--text2);
+      }
+      .term-input-line {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .term-prompt-txt {
+        color: var(--cyan2);
+        flex-shrink: 0;
+      }
+      .term-input {
+        background: none;
+        border: none;
+        outline: none;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--text);
+        flex: 1;
+        caret-color: var(--cyan);
+        cursor: none;
+      }
+
+      /* sys monitor */
+      .sysmon-body {
+        padding: 12px;
+        font-size: 10px;
+      }
+      .smon-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 3px;
+      }
+      .smon-k {
+        color: var(--text3);
+      }
+      .smon-v {
+        color: var(--cyan2);
+      }
+      .smon-v.p {
+        color: var(--purple2);
+      }
+      .smon-v.g {
+        color: #ffcc44;
+      }
+      .bar-bg {
+        height: 4px;
+        background: rgba(68, 85, 255, 0.1);
+        border-radius: 2px;
+        margin: 4px 0 10px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        border-radius: 2px;
+      }
+      .bar-cyan {
+        background: linear-gradient(90deg, var(--blue), var(--cyan2));
+      }
+      .bar-purple {
+        background: linear-gradient(90deg, var(--purple), var(--purple2));
+      }
+      .bar-pink {
+        background: linear-gradient(90deg, var(--pink), var(--pink2));
+      }
+      .smon-label {
+        font-size: 8px;
+        color: var(--text3);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+      }
+
+      /* cat */
+      .cat-win-body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .cat-ascii {
+        font-family: var(--mono);
+        font-size: 10px;
+        line-height: 1.4;
+        text-align: center;
+      }
+      .cat-msg {
+        font-size: 10px;
+        color: var(--text2);
+        text-align: center;
+      }
+
+      /* glitch */
+      .glitch {
+        position: relative;
+        color: var(--cyan2);
+      }
+      .glitch::before,
+      .glitch::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .glitch::before {
+        color: var(--pink2);
+        clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+        transform: translate(-1px, 0);
+        animation: glitch1 2.5s infinite;
+      }
+      .glitch::after {
+        color: var(--purple2);
+        clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+        transform: translate(1px, 0);
+        animation: glitch2 2.5s infinite;
+      }
+      @keyframes glitch1 {
+        0%,
+        90%,
+        100% {
+          transform: translate(-1px, 0);
+        }
+        92% {
+          transform: translate(2px, -1px);
+        }
+        94% {
+          transform: translate(-2px, 1px);
+        }
+        96% {
+          transform: translate(1px, 0);
+        }
+      }
+      @keyframes glitch2 {
+        0%,
+        90%,
+        100% {
+          transform: translate(1px, 0);
+        }
+        92% {
+          transform: translate(-2px, 1px);
+        }
+        94% {
+          transform: translate(2px, -1px);
+        }
+        96% {
+          transform: translate(-1px, 0);
+        }
+      }
+
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(68, 85, 255, 0.3);
+        border-radius: 2px;
+      }
+
+      /* desktop icons */
+      #icons {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        z-index: 5;
+      }
+      .desk-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        cursor: none;
+        width: 58px;
+        opacity: 0.7;
+        transition: opacity 0.15s;
+      }
+      .desk-icon:hover {
+        opacity: 1;
+      }
+      .desk-icon-img {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(68, 85, 255, 0.3);
+        background: rgba(12, 12, 34, 0.8);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        box-shadow: 0 0 10px rgba(68, 85, 255, 0.15);
+        transition:
+          box-shadow 0.15s,
+          border-color 0.15s;
+      }
+      .desk-icon:hover .desk-icon-img {
+        border-color: rgba(0, 204, 255, 0.5);
+        box-shadow: 0 0 16px rgba(0, 204, 255, 0.2);
+      }
+      .desk-icon-label {
+        font-size: 8px;
+        color: var(--text2);
+        text-align: center;
+        letter-spacing: 1px;
+      }
+
+      /* boot */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: var(--black);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        transition: opacity 0.6s;
+      }
+      #boot.fadeout {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .boot-logo {
+        font-family: var(--vt);
+        font-size: 52px;
+        color: var(--blue3);
+        letter-spacing: 8px;
+        margin-bottom: 8px;
+        text-shadow: 0 0 20px rgba(68, 85, 255, 0.6);
+      }
+      .boot-sub {
+        font-size: 10px;
+        color: var(--text3);
+        letter-spacing: 4px;
+        margin-bottom: 32px;
+      }
+      .boot-lines {
+        font-size: 10px;
+        color: var(--text3);
+        text-align: left;
+        width: 320px;
+      }
+      .boot-line {
+        margin-bottom: 3px;
+      }
+      .boot-line .ok {
+        color: #44ff88;
+      }
+      .boot-line .kw {
+        color: var(--cyan2);
+      }
+      .boot-bar-wrap {
+        width: 320px;
+        height: 2px;
+        background: rgba(68, 85, 255, 0.2);
+        margin-top: 20px;
+        border-radius: 1px;
+        overflow: hidden;
+      }
+      .boot-bar {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--blue), var(--cyan));
+        border-radius: 1px;
+        transition: width 2s ease;
+      }
+
+      /* ═══════════════════════════════════════
+   ── APP: CTF WRITEUP (HACKING TERMINAL)
+   ═══════════════════════════════════════ */
+      #win-ctf {
+        background: rgba(2, 8, 2, 0.97);
+        border-color: rgba(0, 255, 65, 0.25);
+        box-shadow:
+          0 0 0 1px rgba(0, 255, 65, 0.1),
+          0 8px 32px rgba(0, 0, 0, 0.9),
+          0 0 40px rgba(0, 255, 65, 0.06);
+      }
+      #win-ctf.focused {
+        border-color: rgba(0, 255, 65, 0.45);
+        box-shadow:
+          0 0 0 1px rgba(0, 255, 65, 0.2),
+          0 12px 48px rgba(0, 0, 0, 0.95),
+          0 0 60px rgba(0, 255, 65, 0.1);
+      }
+      #bar-ctf {
+        background: rgba(0, 10, 0, 0.95);
+        border-bottom-color: rgba(0, 255, 65, 0.2);
+      }
+      #bar-ctf .win-title {
+        color: #00bb44;
+        letter-spacing: 3px;
+        font-size: 9px;
+      }
+      .ctf-body {
+        background: rgba(2, 8, 2, 0.97);
+        padding: 0;
+        font-family: var(--mono);
+        font-size: 11px;
+        line-height: 1.7;
+        color: #00cc44;
+        overflow-y: auto;
+        flex: 1;
+        scrollbar-color: rgba(0, 255, 65, 0.3) transparent;
+      }
+      .ctf-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 14px;
+        background: rgba(0, 20, 0, 0.8);
+        border-bottom: 1px solid rgba(0, 255, 65, 0.15);
+        font-size: 9px;
+      }
+      .ctf-target {
+        color: #ff4466;
+        letter-spacing: 1px;
+      }
+      .ctf-target span {
+        color: #ff6688;
+      }
+      .ctf-status-row {
+        display: flex;
+        gap: 16px;
+      }
+      .ctf-status {
+        color: #00bb44;
+      }
+      .ctf-status .v {
+        color: #44ff88;
+      }
+      .ctf-scroll {
+        padding: 12px 16px;
+      }
+      .ctf-section {
+        margin-bottom: 18px;
+      }
+      .ctf-section-head {
+        font-size: 9px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #44ff88;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ctf-section-head::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(0, 255, 65, 0.15);
+      }
+      .ctf-writeup {
+        background: rgba(0, 15, 0, 0.7);
+        border: 1px solid rgba(0, 255, 65, 0.15);
+        border-radius: 3px;
+        padding: 10px 12px;
+        margin-bottom: 6px;
+        cursor: none;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+        position: relative;
+        overflow: hidden;
+      }
+      .ctf-writeup::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--accent-ctf, #00cc44);
+        box-shadow: 0 0 8px var(--accent-ctf, #00cc44);
+      }
+      .ctf-writeup:hover {
+        border-color: rgba(0, 255, 65, 0.35);
+        background: rgba(0, 20, 0, 0.9);
+      }
+      .ctf-writeup-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 5px;
+      }
+      .ctf-tag {
+        font-size: 8px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 3px;
+      }
+      .ctf-tag.web {
+        color: var(--cyan2);
+      }
+      .ctf-tag.pwn {
+        color: var(--pink2);
+      }
+      .ctf-tag.cry {
+        color: #ffcc44;
+      }
+      .ctf-tag.rev {
+        color: var(--purple3);
+      }
+      .ctf-title {
+        font-size: 11px;
+        color: #88ffaa;
+        line-height: 1.4;
+      }
+      .ctf-meta {
+        font-size: 9px;
+        color: #336644;
+        margin-top: 4px;
+        display: flex;
+        gap: 10px;
+      }
+      .ctf-diff {
+        font-size: 8px;
+        padding: 2px 6px;
+        border-radius: 2px;
+        white-space: nowrap;
+        align-self: flex-start;
+        font-family: var(--mono);
+        letter-spacing: 1px;
+      }
+      .ctf-diff.h {
+        color: #ff4466;
+        border: 1px solid #550020;
+        background: #0d0005;
+      }
+      .ctf-diff.m {
+        color: #ffcc44;
+        border: 1px solid #664400;
+        background: #0d0800;
+      }
+      .ctf-diff.e {
+        color: #44ff88;
+        border: 1px solid rgba(0, 255, 65, 0.3);
+        background: rgba(0, 255, 65, 0.06);
+      }
+      /* fake terminal output block */
+      .ctf-cmd-block {
+        background: rgba(0, 8, 0, 0.9);
+        border: 1px solid rgba(0, 255, 65, 0.12);
+        border-radius: 2px;
+        padding: 8px 10px;
+        margin-top: 8px;
+        font-size: 10px;
+      }
+      .ctf-prompt {
+        color: #ff4466;
+      }
+      .ctf-prompt .u {
+        color: #ff6688;
+      }
+      .ctf-prompt .at {
+        color: #446644;
+      }
+      .ctf-prompt .host {
+        color: #ff4466;
+      }
+      .ctf-cmd-text {
+        color: #ccffcc;
+      }
+      .ctf-output {
+        color: #44bb66;
+        margin-top: 2px;
+      }
+      .ctf-output.flag {
+        color: #ffcc44;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+      .ctf-output.warn {
+        color: #ff6644;
+      }
+      .ctf-stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .ctf-stat-box {
+        background: rgba(0, 15, 0, 0.7);
+        border: 1px solid rgba(0, 255, 65, 0.15);
+        padding: 10px 8px;
+        text-align: center;
+        border-radius: 3px;
+      }
+      .ctf-stat-n {
+        font-family: var(--serif);
+        font-size: 20px;
+        color: #44ff88;
+      }
+      .ctf-stat-l {
+        font-size: 7px;
+        color: #226633;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+      .ctf-scan-line {
+        font-size: 9px;
+        color: #336644;
+        padding: 6px 0;
+        border-top: 1px solid rgba(0, 255, 65, 0.1);
+        margin-top: 10px;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .ctf-scan-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #44ff88;
+        box-shadow: 0 0 6px #44ff88;
+        animation: pulse-green 1.5s ease-in-out infinite;
+      }
+      @keyframes pulse-green {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      /* scanning animation */
+      .ctf-scan-bar-wrap {
+        height: 2px;
+        background: rgba(0, 255, 65, 0.1);
+        margin: 10px 0;
+        border-radius: 1px;
+        overflow: hidden;
+      }
+      .ctf-scan-bar {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, #00bb44, #44ff88);
+        animation: scan-progress 3s ease-in-out infinite;
+        border-radius: 1px;
+      }
+      @keyframes scan-progress {
+        0% {
+          width: 0;
+          opacity: 1;
+        }
+        80% {
+          width: 100%;
+          opacity: 1;
+        }
+        100% {
+          width: 100%;
+          opacity: 0;
+        }
+      }
+
+      /* matrix rain chars */
+      .ctf-matrix-row {
+        font-size: 9px;
+        color: rgba(0, 200, 65, 0.25);
+        letter-spacing: 3px;
+        overflow: hidden;
+        white-space: nowrap;
+        height: 14px;
+      }
+
+      /* ═══════════════════════════════════════════════
+   ── APP: PERSONAGENS RPG (GRIMÓRIO MÍSTICO)
+   ═══════════════════════════════════════════════ */
+      #win-rpg {
+        background: rgba(8, 4, 18, 0.97);
+        border-color: rgba(153, 51, 255, 0.35);
+        box-shadow:
+          0 0 0 1px rgba(153, 51, 255, 0.12),
+          0 8px 32px rgba(0, 0, 0, 0.85),
+          0 0 50px rgba(153, 51, 255, 0.08);
+      }
+      #win-rpg.focused {
+        border-color: rgba(187, 85, 255, 0.55);
+        box-shadow:
+          0 0 0 1px rgba(153, 51, 255, 0.25),
+          0 12px 48px rgba(0, 0, 0, 0.9),
+          0 0 80px rgba(153, 51, 255, 0.15);
+      }
+      #bar-rpg {
+        background: rgba(10, 4, 22, 0.95);
+        border-bottom-color: rgba(153, 51, 255, 0.3);
+      }
+      #bar-rpg .win-title {
+        font-family: var(--serif);
+        color: var(--purple2);
+        letter-spacing: 4px;
+        font-size: 9px;
+        text-shadow: 0 0 12px rgba(153, 51, 255, 0.5);
+      }
+      .rpg-app-body {
+        background: rgba(8, 4, 18, 0.97);
+        overflow-y: auto;
+        flex: 1;
+        scrollbar-color: rgba(153, 51, 255, 0.3) transparent;
+      }
+      .rpg-app-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 16px;
+        background: rgba(6, 2, 14, 0.9);
+        border-bottom: 1px solid rgba(153, 51, 255, 0.2);
+        font-family: var(--serif);
+        font-size: 9px;
+        color: var(--purple2);
+        letter-spacing: 2px;
+      }
+      .rpg-app-topbar .rune {
+        color: rgba(153, 51, 255, 0.4);
+        font-size: 14px;
+        letter-spacing: 6px;
+      }
+      .rpg-app-topbar .session {
+        color: rgba(153, 51, 255, 0.5);
+        font-size: 8px;
+      }
+      /* ornamental divider */
+      .rpg-divider {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 10px 0;
+        color: rgba(153, 51, 255, 0.3);
+        font-size: 10px;
+      }
+      .rpg-divider::before,
+      .rpg-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(153, 51, 255, 0.3),
+          transparent
+        );
+      }
+      /* character sheet card */
+      .rpg-sheet {
+        background: rgba(12, 4, 28, 0.8);
+        border: 1px solid rgba(153, 51, 255, 0.25);
+        border-radius: 4px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+        cursor: none;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+        position: relative;
+        overflow: hidden;
+      }
+      .rpg-sheet::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at top left,
+            rgba(153, 51, 255, 0.04) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at bottom right,
+            rgba(255, 51, 204, 0.03) 0%,
+            transparent 60%
+          );
+        pointer-events: none;
+      }
+      .rpg-sheet:hover {
+        border-color: rgba(153, 51, 255, 0.5);
+        background: rgba(16, 4, 36, 0.9);
+      }
+      /* corner runes */
+      .rpg-corner {
+        position: absolute;
+        font-size: 10px;
+        color: rgba(153, 51, 255, 0.2);
+        line-height: 1;
+      }
+      .rpg-corner.tl {
+        top: 6px;
+        left: 8px;
+      }
+      .rpg-corner.tr {
+        top: 6px;
+        right: 8px;
+      }
+      .rpg-corner.bl {
+        bottom: 6px;
+        left: 8px;
+      }
+      .rpg-corner.br {
+        bottom: 6px;
+        right: 8px;
+      }
+      .rpg-sheet-head {
+        display: flex;
+        align-items: start;
+        gap: 14px;
+        margin-bottom: 10px;
+      }
+      .rpg-portrait {
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+        border: 1.5px solid rgba(153, 51, 255, 0.4);
+        background: rgba(34, 0, 68, 0.7);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        box-shadow:
+          0 0 16px rgba(153, 51, 255, 0.2),
+          inset 0 0 12px rgba(153, 51, 255, 0.08);
+        position: relative;
+      }
+      .rpg-portrait-frame {
+        position: absolute;
+        inset: -4px;
+        border: 1px solid rgba(153, 51, 255, 0.15);
+        border-radius: 5px;
+        background:
+          linear-gradient(rgba(153, 51, 255, 0.06), transparent) top / 100% 50%
+            no-repeat,
+          linear-gradient(transparent, rgba(153, 51, 255, 0.06)) bottom / 100%
+            50% no-repeat;
+      }
+      .rpg-sheet-info {
+        flex: 1;
+      }
+      .rpg-char-name {
+        font-family: var(--serif);
+        font-size: 14px;
+        color: var(--purple3);
+        margin-bottom: 2px;
+        letter-spacing: 1px;
+      }
+      .rpg-char-class {
+        font-size: 9px;
+        color: var(--text3);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .rpg-tags-row {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .rpg-t {
+        font-size: 8px;
+        padding: 2px 6px;
+        border-radius: 2px;
+        border: 1px solid rgba(153, 51, 255, 0.3);
+        background: rgba(153, 51, 255, 0.08);
+        color: var(--purple2);
+        letter-spacing: 1px;
+      }
+      /* attribute bars */
+      .rpg-attrs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px 14px;
+        margin-top: 8px;
+      }
+      .rpg-attr {
+        font-size: 9px;
+      }
+      .rpg-attr-label {
+        display: flex;
+        justify-content: space-between;
+        color: var(--text3);
+        margin-bottom: 3px;
+        letter-spacing: 1px;
+      }
+      .rpg-attr-label span {
+        color: var(--purple3);
+        font-family: var(--serif);
+        font-size: 11px;
+      }
+      .rpg-attr-bar {
+        height: 3px;
+        background: rgba(153, 51, 255, 0.1);
+        border-radius: 1px;
+        overflow: hidden;
+      }
+      .rpg-attr-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--purple), var(--purple2));
+        border-radius: 1px;
+      }
+      /* sanity / HP indicator */
+      .rpg-vital-row {
+        display: flex;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .rpg-vital {
+        flex: 1;
+        background: rgba(6, 2, 14, 0.8);
+        border: 1px solid rgba(153, 51, 255, 0.2);
+        border-radius: 3px;
+        padding: 6px 8px;
+      }
+      .rpg-vital-label {
+        font-size: 7px;
+        color: var(--text3);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .rpg-vital-track {
+        display: flex;
+        gap: 2px;
+        flex-wrap: wrap;
+      }
+      .rpg-vital-pip {
+        width: 8px;
+        height: 8px;
+        border-radius: 1px;
+        border: 1px solid rgba(153, 51, 255, 0.3);
+        background: rgba(153, 51, 255, 0.2);
+      }
+      .rpg-vital-pip.filled {
+        background: var(--purple2);
+        border-color: var(--purple);
+        box-shadow: 0 0 4px var(--purple);
+      }
+      .rpg-vital-pip.dmg {
+        background: transparent;
+        border-color: rgba(153, 51, 255, 0.1);
+      }
+      /* spell/skill tags */
+      .rpg-spells {
+        margin-top: 10px;
+      }
+      .rpg-spell-row {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        margin-top: 5px;
+      }
+      .rpg-spell {
+        font-size: 8px;
+        padding: 3px 7px;
+        border-radius: 2px;
+        border: 1px solid rgba(187, 85, 255, 0.25);
+        background: rgba(187, 85, 255, 0.06);
+        color: var(--purple3);
+        letter-spacing: 1px;
+        cursor: none;
+        transition: border-color 0.12s;
+      }
+      .rpg-spell:hover {
+        border-color: rgba(187, 85, 255, 0.5);
+      }
+      /* session log */
+      .rpg-log {
+        background: rgba(6, 2, 14, 0.8);
+        border: 1px solid rgba(153, 51, 255, 0.15);
+        border-radius: 3px;
+        padding: 8px 10px;
+        margin-top: 8px;
+        font-size: 9px;
+        color: var(--text3);
+        line-height: 1.7;
+      }
+      .rpg-log .highlight {
+        color: var(--purple2);
+      }
+      /* bottom rune line */
+      .rpg-runic-bottom {
+        padding: 10px 16px;
+        border-top: 1px solid rgba(153, 51, 255, 0.1);
+        font-family: var(--serif);
+        font-size: 9px;
+        color: rgba(153, 51, 255, 0.3);
+        letter-spacing: 3px;
+        text-align: center;
+      }
+
+      /* ═══════════════════════════════════════════════════
+   ── APP: GAME JAMS (PIXEL / RETRO ARCADE)
+   ═══════════════════════════════════════════════════ */
+      #win-jams {
+        background: rgba(6, 4, 20, 0.97);
+        border: 2px solid rgba(255, 102, 221, 0.4);
+        border-radius: 4px;
+        image-rendering: pixelated;
+        box-shadow:
+          0 0 0 1px rgba(255, 51, 204, 0.1),
+          0 8px 32px rgba(0, 0, 0, 0.85),
+          0 0 40px rgba(255, 51, 204, 0.08);
+      }
+      #win-jams.focused {
+        border-color: rgba(255, 102, 221, 0.7);
+        box-shadow:
+          0 0 0 2px rgba(255, 51, 204, 0.2),
+          0 12px 48px rgba(0, 0, 0, 0.9),
+          0 0 60px rgba(255, 51, 204, 0.15);
+      }
+      #bar-jams {
+        background: rgba(20, 6, 36, 0.98);
+        border-bottom: 2px solid rgba(255, 102, 221, 0.35);
+        padding: 0 8px;
+      }
+      #bar-jams .win-title {
+        font-family: var(--pixel);
+        font-size: 7px;
+        color: var(--pink2);
+        letter-spacing: 2px;
+        text-shadow:
+          0 0 8px rgba(255, 102, 221, 0.6),
+          2px 2px 0 rgba(0, 0, 0, 0.8);
+      }
+      .jams-app-body {
+        background: rgba(6, 4, 20, 0.97);
+        overflow-y: auto;
+        flex: 1;
+        scrollbar-color: rgba(255, 102, 221, 0.3) transparent;
+      }
+      /* pixel scanlines overlay specific to jams */
+      .jams-app-body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent 0px,
+          transparent 1px,
+          rgba(0, 0, 0, 0.25) 1px,
+          rgba(0, 0, 0, 0.25) 2px
+        );
+      }
+      .jams-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 12px;
+        background: rgba(14, 4, 28, 0.9);
+        border-bottom: 2px solid rgba(255, 102, 221, 0.2);
+        position: relative;
+        z-index: 2;
+      }
+      .jams-logo {
+        font-family: var(--pixel);
+        font-size: 8px;
+        color: var(--pink2);
+        letter-spacing: 1px;
+        text-shadow:
+          2px 2px 0 rgba(0, 0, 0, 0.8),
+          0 0 8px rgba(255, 102, 221, 0.4);
+      }
+      .jams-coins {
+        font-family: var(--pixel);
+        font-size: 7px;
+        color: #ffcc44;
+        text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.8);
+      }
+      .jams-coins .coin {
+        display: inline-block;
+        animation: coin-spin 1s linear infinite;
+      }
+      @keyframes coin-spin {
+        0% {
+          transform: scaleX(1);
+        }
+        25% {
+          transform: scaleX(0.1);
+        }
+        50% {
+          transform: scaleX(1);
+        }
+        75% {
+          transform: scaleX(0.1);
+        }
+        100% {
+          transform: scaleX(1);
+        }
+      }
+      .jams-scroll {
+        padding: 10px 12px;
+        position: relative;
+        z-index: 2;
+      }
+      /* pixel game card */
+      .jam-pixel-card {
+        background: rgba(10, 4, 22, 0.85);
+        border: 2px solid rgba(255, 51, 204, 0.25);
+        border-radius: 0;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        cursor: none;
+        transition: border-color 0.1s;
+        position: relative;
+        /* pixelated box shadow */
+        box-shadow:
+          2px 2px 0 rgba(0, 0, 0, 0.8),
+          -1px -1px 0 rgba(255, 51, 204, 0.08);
+      }
+      .jam-pixel-card:hover {
+        border-color: rgba(255, 51, 204, 0.6);
+        box-shadow:
+          3px 3px 0 rgba(0, 0, 0, 0.8),
+          0 0 12px rgba(255, 51, 204, 0.15);
+      }
+      /* pixel corner decorations */
+      .jam-pixel-card::before {
+        content: "▛";
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        font-size: 8px;
+        color: rgba(255, 102, 221, 0.4);
+        line-height: 1;
+      }
+      .jam-pixel-card::after {
+        content: "▟";
+        position: absolute;
+        bottom: -1px;
+        right: -1px;
+        font-size: 8px;
+        color: rgba(255, 102, 221, 0.4);
+        line-height: 1;
+      }
+      .jam-card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 8px;
+      }
+      .jam-game-title {
+        font-family: var(--pixel);
+        font-size: 8px;
+        color: var(--pink3);
+        letter-spacing: 1px;
+        line-height: 1.6;
+        text-shadow:
+          1px 1px 0 rgba(0, 0, 0, 0.9),
+          0 0 8px rgba(255, 102, 221, 0.3);
+      }
+      .jam-rank-badge {
+        background: rgba(255, 51, 204, 0.15);
+        border: 1px solid rgba(255, 51, 204, 0.4);
+        padding: 4px 8px;
+        font-family: var(--pixel);
+        font-size: 8px;
+        color: var(--pink2);
+        flex-shrink: 0;
+        box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.8);
+        text-shadow: 0 0 6px rgba(255, 102, 221, 0.5);
+      }
+      .jam-event-label {
+        font-size: 8px;
+        color: var(--text3);
+        margin-bottom: 6px;
+        letter-spacing: 1px;
+      }
+      .jam-desc {
+        font-size: 9px;
+        color: var(--text2);
+        line-height: 1.7;
+        margin-bottom: 8px;
+      }
+      /* pixel-style progress stars */
+      .jam-stars {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+      .star-pixel {
+        width: 12px;
+        height: 12px;
+        image-rendering: pixelated;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        transition: transform 0.1s;
+      }
+      .star-pixel.lit {
+        color: #ffcc44;
+        filter: drop-shadow(0 0 3px #ffcc44);
+      }
+      .star-pixel.dim {
+        color: rgba(255, 204, 68, 0.2);
+      }
+      .jam-tech-row {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .jam-badge {
+        font-family: var(--pixel);
+        font-size: 6px;
+        padding: 3px 5px;
+        border: 1px solid rgba(255, 51, 204, 0.3);
+        background: rgba(255, 51, 204, 0.08);
+        color: var(--pink2);
+        letter-spacing: 0px;
+        box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+      }
+      /* pixel divider */
+      .jam-pixel-divider {
+        font-family: var(--pixel);
+        font-size: 6px;
+        color: rgba(255, 102, 221, 0.2);
+        letter-spacing: 4px;
+        margin: 6px 0;
+        text-align: center;
+      }
+      /* score board */
+      .jam-scoreboard {
+        background: rgba(6, 2, 14, 0.9);
+        border: 2px solid rgba(255, 51, 204, 0.2);
+        padding: 10px 12px;
+        margin-top: 8px;
+        box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8);
+      }
+      .jam-scoreboard-title {
+        font-family: var(--pixel);
+        font-size: 7px;
+        color: var(--pink2);
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+        text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.8);
+      }
+      .jam-score-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 9px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid rgba(255, 51, 204, 0.08);
+        padding-bottom: 4px;
+      }
+      .jam-score-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+      .jam-score-k {
+        color: var(--text3);
+      }
+      .jam-score-v {
+        font-family: var(--pixel);
+        font-size: 7px;
+        color: var(--pink3);
+        text-shadow: 0 0 6px rgba(255, 102, 221, 0.4);
+      }
+      /* insert coin prompt */
+      .jam-insert-coin {
+        text-align: center;
+        margin-top: 12px;
+        font-family: var(--pixel);
+        font-size: 7px;
+        color: rgba(255, 102, 221, 0.4);
+        letter-spacing: 2px;
+        animation: blink 1.1s step-end infinite;
+      }
+      /* animated pixel sprite */
+      .jam-sprite-row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding: 8px 0;
+      }
+      .jam-sprite {
+        font-family: var(--mono);
+        font-size: 9px;
+        color: var(--pink2);
+        line-height: 1.3;
+        text-align: center;
+        animation: sprite-bounce 0.6s ease-in-out infinite alternate;
+      }
+      @keyframes sprite-bounce {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(-3px);
+        }
+      }
+
+      /* ── ICONS: COLORED FOR EACH APP ── */
+      .desk-icon.ctf-icon .desk-icon-img {
+        border-color: rgba(0, 255, 65, 0.3);
+        box-shadow: 0 0 10px rgba(0, 255, 65, 0.12);
+      }
+      .desk-icon.ctf-icon:hover .desk-icon-img {
+        border-color: rgba(0, 255, 65, 0.7);
+        box-shadow: 0 0 16px rgba(0, 255, 65, 0.25);
+      }
+      .desk-icon.ctf-icon .desk-icon-label {
+        color: #44bb66;
+      }
+      .desk-icon.rpg-icon .desk-icon-img {
+        border-color: rgba(153, 51, 255, 0.4);
+        box-shadow: 0 0 10px rgba(153, 51, 255, 0.15);
+      }
+      .desk-icon.rpg-icon:hover .desk-icon-img {
+        border-color: rgba(153, 51, 255, 0.8);
+        box-shadow: 0 0 16px rgba(153, 51, 255, 0.3);
+      }
+      .desk-icon.rpg-icon .desk-icon-label {
+        color: var(--purple2);
+      }
+      .desk-icon.jams-icon .desk-icon-img {
+        border-color: rgba(255, 51, 204, 0.35);
+        box-shadow: 0 0 10px rgba(255, 51, 204, 0.12);
+      }
+      .desk-icon.jams-icon:hover .desk-icon-img {
+        border-color: rgba(255, 51, 204, 0.75);
+        box-shadow: 0 0 16px rgba(255, 51, 204, 0.25);
+      }
+      .desk-icon.jams-icon .desk-icon-label {
+        color: var(--pink2);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cursor"></div>
+    <div id="cursor-dot"></div>
+
+    <!-- BOOT SCREEN -->
+    <div id="boot">
+      <div class="boot-logo">NEXUS//OS</div>
+      <div class="boot-sub">// personal terminal v2.4 //</div>
+      <div class="boot-lines">
+        <div class="boot-line">
+          <span class="ok">[ OK ]</span> <span class="kw">kernel</span> loading
+          modules...
+        </div>
+        <div class="boot-line">
+          <span class="ok">[ OK ]</span> <span class="kw">memory</span> 32GB
+          DDR5 detected
+        </div>
+        <div class="boot-line">
+          <span class="ok">[ OK ]</span> <span class="kw">net</span> interface
+          up :: 1Gbps
+        </div>
+        <div class="boot-line">
+          <span class="ok">[ OK ]</span>
+          <span class="kw">ctf-engine</span> initialized
+        </div>
+        <div class="boot-line">
+          <span class="ok">[ OK ]</span> <span class="kw">user</span> n3x0s
+          authenticated
+        </div>
+        <div class="boot-line">
+          <span class="ok">[ OK ]</span>
+          <span class="kw">desktop</span> loading...
+        </div>
+      </div>
+      <div class="boot-bar-wrap"><div class="boot-bar" id="bootBar"></div></div>
+    </div>
+
+    <!-- DESKTOP -->
+    <div id="desktop">
+      <div class="bg-grid"></div>
+      <img
+        class="ascii-overlay"
+        src="ascii-art.png"
+        alt=""
+        aria-hidden="true"
+      />
+
+      <!-- Desktop Icons -->
+      <div id="icons">
+        <div class="desk-icon ctf-icon" onclick="openWindow('ctf')">
+          <div class="desk-icon-img">⚡</div>
+          <div class="desk-icon-label">ctf.app</div>
+        </div>
+        <div class="desk-icon rpg-icon" onclick="openWindow('rpg')">
+          <div class="desk-icon-img">📜</div>
+          <div class="desk-icon-label">grimório</div>
+        </div>
+        <div class="desk-icon jams-icon" onclick="openWindow('jams')">
+          <div class="desk-icon-img">🕹</div>
+          <div class="desk-icon-label">game.jams</div>
+        </div>
+        <div class="desk-icon" onclick="openWindow('sysmon')">
+          <div class="desk-icon-img">⚙</div>
+          <div class="desk-icon-label">sys.mon</div>
+        </div>
+        <div class="desk-icon" onclick="openWindow('terminal')">
+          <div class="desk-icon-img">▶</div>
+          <div class="desk-icon-label">terminal</div>
+        </div>
+        <div class="desk-icon" onclick="openWindow('cat')">
+          <div class="desk-icon-img">🐱</div>
+          <div class="desk-icon-label">n3k0</div>
+        </div>
+      </div>
+
+      <!-- MAIN BLOG WINDOW -->
+      <div
+        class="win focused"
+        id="win-main"
+        style="left: 36px; top: 24px; width: 720px; height: calc(100vh - 80px)"
+      >
+        <div class="win-bar" id="bar-main">
+          <div class="win-btns">
+            <button
+              class="win-btn win-close"
+              onclick="closeWin('main')"
+              title="fechar"
+            >
+              ×
+            </button>
+            <button
+              class="win-btn win-min"
+              onclick="minWin('main')"
+              title="minimizar"
+            >
+              –
+            </button>
+            <button
+              class="win-btn win-max"
+              onclick="maxWin('main')"
+              title="maximizar"
+            >
+              +
+            </button>
+          </div>
+          <div class="win-title">n3x0s :: blog &amp; portfolio</div>
+        </div>
+        <div class="win-body">
+          <div class="sb-wrap" style="height: 100%">
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+              <div class="sb-top">
+                <div class="sb-avatar-row">
+                  <div class="sb-avatar">N</div>
+                  <div>
+                    <div class="sb-name">n3x0s</div>
+                    <div class="sb-sub">// hacker · lv.23</div>
+                  </div>
+                </div>
+                <div class="sb-prompt">
+                  <span class="kw">root@nexus</span>:~/<span class="blink"
+                    >█</span
+                  >
+                </div>
+              </div>
+              <div class="sb-nav">
+                <div class="sb-sec">// apps</div>
+                <div
+                  class="nav-item"
+                  onclick="openWindow('ctf')"
+                  style="color: #44bb66"
+                >
+                  <span class="nav-prompt" style="color: #226633">⚡</span>
+                  ctf-writeups
+                </div>
+                <div class="nav-item page-rpg" onclick="openWindow('rpg')">
+                  <span class="nav-prompt">📜</span> personagens-rpg
+                </div>
+                <div class="nav-item page-jam" onclick="openWindow('jams')">
+                  <span class="nav-prompt">🕹</span> game-jams
+                </div>
+                <div class="sb-sec">// páginas</div>
+                <div class="nav-item active" onclick="showPage('jogos')">
+                  <span class="nav-prompt">›</span> jogos
+                </div>
+                <div class="nav-item" onclick="showPage('estudos')">
+                  <span class="nav-prompt">›</span> estudos
+                </div>
+                <div class="sb-sec">// misc</div>
+                <div class="nav-item" onclick="showPage('sobre')">
+                  <span class="nav-prompt">›</span> sobre.txt
+                </div>
+                <div class="nav-item" onclick="showPage('links')">
+                  <span class="nav-prompt">›</span> links
+                </div>
+              </div>
+              <div class="sb-footer">
+                <div class="sb-stat">
+                  <span class="sb-stat-k">flags</span
+                  ><span class="sb-stat-v">23</span>
+                </div>
+                <div class="sb-stat">
+                  <span class="sb-stat-k">CTFs</span
+                  ><span class="sb-stat-v">7</span>
+                </div>
+                <div class="sb-stat">
+                  <span class="sb-stat-k">jams</span
+                  ><span class="sb-stat-v p">4</span>
+                </div>
+                <div class="sb-stat">
+                  <span class="sb-stat-k">nível</span
+                  ><span class="sb-stat-v g">arcano</span>
+                </div>
+              </div>
+            </div>
+            <!-- MAIN CONTENT -->
+            <div class="main-area">
+              <div class="main-topbar">
+                <div class="path-text">
+                  <span class="kw">~/</span><span id="pathSpan">jogos</span
+                  ><span class="sep">/</span>todos
+                </div>
+                <div class="tb-ts" id="mainClock">00:00:00</div>
+              </div>
+              <div class="main-body">
+                <!-- JOGOS -->
+                <div class="page-section active" id="page-jogos">
+                  <div class="sec-head">
+                    <div class="sec-title">Jogos</div>
+                    <div class="sec-line"></div>
+                    <div class="sec-tag">anotações · reviews</div>
+                  </div>
+                  <div class="card">
+                    <div>
+                      <div class="card-cat cat-misc">
+                        action rpg · Souls-like
+                      </div>
+                      <div class="card-title">
+                        Elden Ring — Anotações de Build e Lore
+                      </div>
+                      <div class="card-meta">
+                        <span>2025-01-10</span><span>NG+3</span>
+                      </div>
+                    </div>
+                    <div class="pill pill-h">⭐⭐⭐⭐⭐</div>
+                  </div>
+                  <div class="card">
+                    <div>
+                      <div class="card-cat cat-misc">stealth · sim</div>
+                      <div class="card-title">
+                        Dwarf Fortress — Guia de Fortaleza Subterrânea
+                      </div>
+                      <div class="card-meta">
+                        <span>2024-12-05</span><span>200h jogadas</span>
+                      </div>
+                    </div>
+                    <div class="pill pill-m">⭐⭐⭐⭐</div>
+                  </div>
+                  <div class="term-line">
+                    <span class="kw">$</span> grep -r
+                    <span class="str">"10/10"</span> ./reviews/
+                    <span class="blink" style="color: var(--cyan)">_</span>
+                  </div>
+                </div>
+                <!-- ESTUDOS -->
+                <div class="page-section" id="page-estudos">
+                  <div class="sec-head">
+                    <div class="sec-title">Estudos</div>
+                    <div class="sec-line"></div>
+                    <div class="sec-tag">infosec · code · math</div>
+                  </div>
+                  <div class="study-entry">
+                    <div class="study-date">2025-01-20</div>
+                    <div class="study-content">
+                      <div class="study-topic">web security</div>
+                      <div class="study-title">
+                        Prototype Pollution em JS moderno
+                      </div>
+                      <div class="study-desc">
+                        Estudei como property injection em objetos JS pode
+                        subverter lógica de aplicação e bypassar sanitização.
+                        Lab no PortSwigger.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="study-entry">
+                    <div class="study-date">2025-01-12</div>
+                    <div class="study-content">
+                      <div class="study-topic">binary</div>
+                      <div class="study-title">
+                        Return-Oriented Programming (ROP chains)
+                      </div>
+                      <div class="study-desc">
+                        Teoria e prática de construção de gadgets ROP para
+                        bypassar NX/DEP. Exercício no pwn.college.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="study-entry">
+                    <div class="study-date">2024-12-28</div>
+                    <div class="study-content">
+                      <div class="study-topic">criptografia</div>
+                      <div class="study-title">
+                        Matemática por trás do RSA — fatoração e frações
+                        contínuas
+                      </div>
+                      <div class="study-desc">
+                        Entendendo o ataque de Wiener via aproximação por
+                        frações contínuas ao expoente privado.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="term-line">
+                    <span class="kw">$</span> find . -name
+                    <span class="str">"*.md"</span> -newer
+                    <span class="g">checkpoint.txt</span>
+                    <span class="blink" style="color: var(--cyan)">_</span>
+                  </div>
+                </div>
+                <!-- SOBRE -->
+                <div class="page-section" id="page-sobre">
+                  <div class="sec-head">
+                    <div class="sec-title">sobre.txt</div>
+                    <div class="sec-line"></div>
+                    <div class="sec-tag">whoami</div>
+                  </div>
+                  <div class="about-block">
+                    <div class="about-title">// whoami</div>
+                    <div class="about-text">
+                      Oi — eu sou <span class="hl">n3x0s</span>, estudante de
+                      <span class="hl">segurança da informação</span> e
+                      entusiasta de sistemas.<br /><br />
+                      Passo meu tempo resolvendo <span class="hl">CTFs</span>,
+                      escrevendo
+                      <span class="hlp">fichas de RPG</span> absurdamente
+                      detalhadas e fazendo <span class="hlk">game jams</span> em
+                      fins de semana de 48 horas com energia de redbull e
+                      spite.<br /><br />
+                      Este site é meu <span class="hl">terminal pessoal</span> —
+                      um espaço para documentar o que aprendo, o que crio e o
+                      que jogo. Tudo rodando dentro de uma janela, do jeito que
+                      gosto.
+                    </div>
+                  </div>
+                  <div class="about-block">
+                    <div class="about-title">// stack</div>
+                    <div class="about-text">
+                      <span class="hl">linux</span> (arch btw) ·
+                      <span class="hl">python</span> ·
+                      <span class="hl">godot</span> ·
+                      <span class="hl">rust</span> ·
+                      <span class="hlp">pwndbg</span> ·
+                      <span class="hlp">burpsuite</span> ·
+                      <span class="hlk">d&d</span> ·
+                      <span class="hlk">tabletop sim</span>
+                    </div>
+                  </div>
+                  <div class="term-line">
+                    <span class="kw">$</span> cat
+                    <span class="g">sobre.txt</span> | head -n 99
+                    <span class="blink" style="color: var(--cyan)">_</span>
+                  </div>
+                </div>
+                <!-- LINKS -->
+                <div class="page-section" id="page-links">
+                  <div class="sec-head">
+                    <div class="sec-title">Links</div>
+                    <div class="sec-line"></div>
+                    <div class="sec-tag">rede</div>
+                  </div>
+                  <div class="links-grid">
+                    <div class="link-item">
+                      <span class="link-icon">⬡</span> GitHub
+                    </div>
+                    <div class="link-item">
+                      <span class="link-icon">◈</span> CTFtime
+                    </div>
+                    <div class="link-item">
+                      <span class="link-icon">◉</span> HackTheBox
+                    </div>
+                    <div class="link-item">
+                      <span class="link-icon">◈</span> itch.io
+                    </div>
+                    <div class="link-item">
+                      <span class="link-icon">◉</span> Mastodon
+                    </div>
+                    <div class="link-item">
+                      <span class="link-icon">⬡</span> Neocities
+                    </div>
+                  </div>
+                  <div class="term-line" style="margin-top: 16px">
+                    <span class="kw">$</span> curl
+                    <span class="str">https://n3x0s.neocities.org</span>
+                    <span class="blink" style="color: var(--cyan)">_</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="win-resize" id="resize-main"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════
+       APP WINDOW: CTF WRITEUPS
+       ═══════════════════════════════════ -->
+      <div
+        class="win"
+        id="win-ctf"
+        style="
+          left: 780px;
+          top: 30px;
+          width: 460px;
+          height: calc(100vh - 90px);
+          display: none;
+        "
+      >
+        <div class="win-bar" id="bar-ctf">
+          <div class="win-btns">
+            <button class="win-btn win-close" onclick="closeWin('ctf')">
+              ×
+            </button>
+            <button class="win-btn win-min" onclick="minWin('ctf')">–</button>
+            <button class="win-btn win-max" onclick="maxWin('ctf')">+</button>
+          </div>
+          <div class="win-title">root@nexus :: ctf-writeups</div>
+        </div>
+        <div class="ctf-body win-body">
+          <div class="ctf-topbar">
+            <div class="ctf-target">TARGET: <span>10.10.14.23</span></div>
+            <div class="ctf-status-row">
+              <div class="ctf-status">
+                VPN: <span class="v">CONNECTED</span>
+              </div>
+              <div class="ctf-status">RANK: <span class="v">#142</span></div>
+            </div>
+          </div>
+          <div class="ctf-scan-bar-wrap"><div class="ctf-scan-bar"></div></div>
+          <div class="ctf-scroll">
+            <div class="ctf-section">
+              <div class="ctf-section-head">// writeups recentes</div>
+
+              <!-- writeup 1 -->
+              <div class="ctf-writeup" style="--accent-ctf: var(--cyan2)">
+                <div class="ctf-writeup-head">
+                  <div>
+                    <div class="ctf-tag web">[ WEB ]</div>
+                    <div class="ctf-title">
+                      SQL Injection bypass em WAF customizado
+                    </div>
+                    <div class="ctf-meta">
+                      <span>HTB :: WebChall</span><span>2025-01-14</span
+                      ><span>12 min read</span>
+                    </div>
+                  </div>
+                  <div class="ctf-diff h">HARD</div>
+                </div>
+                <div class="ctf-cmd-block">
+                  <div>
+                    <span class="ctf-prompt"
+                      ><span class="u">n3x0s</span><span class="at">@</span
+                      ><span class="host">hack</span> $</span
+                    >
+                    <span class="ctf-cmd-text"
+                      >sqlmap -u "https://target/api" --tamper=space2comment
+                      --risk=3</span
+                    >
+                  </div>
+                  <div class="ctf-output warn">
+                    [!] WAF detectado — ativando evasão avançada...
+                  </div>
+                  <div class="ctf-output">
+                    [ ] testando payload: ' OR 1=1-- comentado
+                  </div>
+                  <div class="ctf-output flag">
+                    FLAG{w4f_byp4ss_m4st3r_1337}
+                  </div>
+                </div>
+              </div>
+
+              <!-- writeup 2 -->
+              <div class="ctf-writeup" style="--accent-ctf: var(--pink2)">
+                <div class="ctf-writeup-head">
+                  <div>
+                    <div class="ctf-tag pwn">[ PWN ]</div>
+                    <div class="ctf-title">
+                      Buffer overflow com proteção ASLR + stack canary
+                    </div>
+                    <div class="ctf-meta">
+                      <span>picoCTF :: BinExp</span><span>2025-01-07</span
+                      ><span>8 min read</span>
+                    </div>
+                  </div>
+                  <div class="ctf-diff m">MED</div>
+                </div>
+                <div class="ctf-cmd-block">
+                  <div>
+                    <span class="ctf-prompt"
+                      ><span class="u">n3x0s</span><span class="at">@</span
+                      ><span class="host">hack</span> $</span
+                    >
+                    <span class="ctf-cmd-text"
+                      >python3 exploit.py | nc target 4444</span
+                    >
+                  </div>
+                  <div class="ctf-output">
+                    crafting ROP chain... [gadget @ 0x401337]
+                  </div>
+                  <div class="ctf-output">canary leak: 0xdeadbeef00000000</div>
+                  <div class="ctf-output flag">FLAG{r0p_ch41n_byp4ss_4slr}</div>
+                </div>
+              </div>
+
+              <!-- writeup 3 -->
+              <div class="ctf-writeup" style="--accent-ctf: #ffcc44">
+                <div class="ctf-writeup-head">
+                  <div>
+                    <div class="ctf-tag cry">[ CRYPTO ]</div>
+                    <div class="ctf-title">
+                      RSA fraco — fatoração de módulo com Fermat
+                    </div>
+                    <div class="ctf-meta">
+                      <span>CTFtime :: Crypto</span><span>2024-12-30</span
+                      ><span>5 min read</span>
+                    </div>
+                  </div>
+                  <div class="ctf-diff e">EASY</div>
+                </div>
+                <div class="ctf-cmd-block">
+                  <div>
+                    <span class="ctf-prompt"
+                      ><span class="u">n3x0s</span><span class="at">@</span
+                      ><span class="host">hack</span> $</span
+                    >
+                    <span class="ctf-cmd-text"
+                      >python3 fermat_factor.py -n 0x[módulo_rsa]</span
+                    >
+                  </div>
+                  <div class="ctf-output">
+                    p =
+                    3347807169895689878604416984821269081770479498371376856...
+                  </div>
+                  <div class="ctf-output">
+                    q =
+                    3347807169895689878604416984821269081770479498371376856...
+                  </div>
+                  <div class="ctf-output flag">FLAG{f3rm4t_f4ct0r1ng_ez}</div>
+                </div>
+              </div>
+
+              <!-- writeup 4 -->
+              <div class="ctf-writeup" style="--accent-ctf: var(--purple3)">
+                <div class="ctf-writeup-head">
+                  <div>
+                    <div class="ctf-tag rev">[ REV ]</div>
+                    <div class="ctf-title">
+                      Engenharia reversa de executável obfuscado com UPX
+                    </div>
+                    <div class="ctf-meta">
+                      <span>TFC :: Rev</span><span>2024-12-12</span
+                      ><span>15 min read</span>
+                    </div>
+                  </div>
+                  <div class="ctf-diff h">HARD</div>
+                </div>
+                <div class="ctf-cmd-block">
+                  <div>
+                    <span class="ctf-prompt"
+                      ><span class="u">n3x0s</span><span class="at">@</span
+                      ><span class="host">hack</span> $</span
+                    >
+                    <span class="ctf-cmd-text"
+                      >upx -d ./binary && ghidra --headless ./binary</span
+                    >
+                  </div>
+                  <div class="ctf-output">desempacotando UPX... [OK]</div>
+                  <div class="ctf-output">
+                    decompilando... função main @ 0x08048450
+                  </div>
+                  <div class="ctf-output flag">FLAG{upx_unp4ck_r3v3rs3d}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- stats -->
+            <div class="ctf-section">
+              <div class="ctf-section-head">// estatísticas</div>
+              <div class="ctf-stats-row">
+                <div class="ctf-stat-box">
+                  <div class="ctf-stat-n">23</div>
+                  <div class="ctf-stat-l">flags</div>
+                </div>
+                <div class="ctf-stat-box">
+                  <div class="ctf-stat-n">7</div>
+                  <div class="ctf-stat-l">competições</div>
+                </div>
+                <div class="ctf-stat-box">
+                  <div class="ctf-stat-n">1º</div>
+                  <div class="ctf-stat-l">melhor pos.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ctf-scan-line">
+              <div class="ctf-scan-dot"></div>
+              <span
+                >scanning active :: n3x0s@nexus ~/ writeups/latest.md | grep
+                "flag{.*}"</span
+              >
+              <span class="blink" style="color: #44ff88">█</span>
+            </div>
+          </div>
+        </div>
+        <div class="win-resize" id="resize-ctf"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════
+       APP WINDOW: PERSONAGENS RPG
+       ═══════════════════════════════════ -->
+      <div
+        class="win"
+        id="win-rpg"
+        style="
+          left: 760px;
+          top: 30px;
+          width: 480px;
+          height: calc(100vh - 90px);
+          display: none;
+        "
+      >
+        <div class="win-bar" id="bar-rpg">
+          <div class="win-btns">
+            <button class="win-btn win-close" onclick="closeWin('rpg')">
+              ×
+            </button>
+            <button class="win-btn win-min" onclick="minWin('rpg')">–</button>
+            <button class="win-btn win-max" onclick="maxWin('rpg')">+</button>
+          </div>
+          <div class="win-title">✦ Grimório de Personagens ✦</div>
+        </div>
+        <div class="rpg-app-body win-body" id="rpgBody">
+          <div class="rpg-app-topbar">
+            <div class="rune">ᚠ ᚢ ᚦ ᚨ</div>
+            <div class="session">// sessão ativa</div>
+            <div class="rune">ᚱ ᚲ ᚷ</div>
+          </div>
+          <div style="padding: 14px 16px">
+            <div class="rpg-divider">✦ fichas ✦</div>
+
+            <!-- Personagem 1: Valdris -->
+            <div class="rpg-sheet">
+              <div class="rpg-corner tl">✦</div>
+              <div class="rpg-corner tr">✦</div>
+              <div class="rpg-corner bl">✦</div>
+              <div class="rpg-corner br">✦</div>
+              <div class="rpg-sheet-head">
+                <div class="rpg-portrait">
+                  ⚔
+                  <div class="rpg-portrait-frame"></div>
+                </div>
+                <div class="rpg-sheet-info">
+                  <div class="rpg-char-name">Valdris Umbrasteel</div>
+                  <div class="rpg-char-class">Warlock · Hexblade · Nível 9</div>
+                  <div class="rpg-tags-row">
+                    <span class="rpg-t">D&D 5e</span>
+                    <span class="rpg-t">Neutral Evil</span>
+                    <span class="rpg-t">Soldado</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rpg-attrs">
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">FOR <span>18</span></div>
+                  <div class="rpg-attr-bar">
+                    <div class="rpg-attr-fill" style="width: 90%"></div>
+                  </div>
+                </div>
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">CAR <span>16</span></div>
+                  <div class="rpg-attr-bar">
+                    <div class="rpg-attr-fill" style="width: 80%"></div>
+                  </div>
+                </div>
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">DES <span>14</span></div>
+                  <div class="rpg-attr-bar">
+                    <div class="rpg-attr-fill" style="width: 70%"></div>
+                  </div>
+                </div>
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">SAB <span>12</span></div>
+                  <div class="rpg-attr-bar">
+                    <div class="rpg-attr-fill" style="width: 60%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="rpg-vital-row">
+                <div class="rpg-vital">
+                  <div class="rpg-vital-label">HP · 72</div>
+                  <div class="rpg-vital-track" id="hp-valdris"></div>
+                </div>
+                <div class="rpg-vital">
+                  <div class="rpg-vital-label">Espaços Místicos</div>
+                  <div class="rpg-vital-track" id="spell-valdris"></div>
+                </div>
+              </div>
+              <div class="rpg-spells">
+                <div
+                  style="
+                    font-size: 8px;
+                    color: var(--text3);
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    margin-bottom: 4px;
+                  "
+                >
+                  magias / habilidades
+                </div>
+                <div class="rpg-spell-row">
+                  <span class="rpg-spell">Hex</span>
+                  <span class="rpg-spell">Eldritch Blast</span>
+                  <span class="rpg-spell">Armor of Agathys</span>
+                  <span class="rpg-spell">Darkness</span>
+                  <span class="rpg-spell">Devil's Sight</span>
+                </div>
+              </div>
+              <div class="rpg-log">
+                <span class="highlight">Última sessão:</span> Valdris fez um
+                pacto secundário com a entidade do Vazio durante a Sessão 14 —
+                recebeu <span class="highlight">Devil's Sight</span> mas perdeu
+                a capacidade de sonhar.
+              </div>
+            </div>
+
+            <div class="rpg-divider">✦</div>
+
+            <!-- Personagem 2: Seraphine -->
+            <div class="rpg-sheet">
+              <div class="rpg-corner tl">✦</div>
+              <div class="rpg-corner tr">✦</div>
+              <div class="rpg-corner bl">✦</div>
+              <div class="rpg-corner br">✦</div>
+              <div class="rpg-sheet-head">
+                <div class="rpg-portrait">
+                  🔮
+                  <div class="rpg-portrait-frame"></div>
+                </div>
+                <div class="rpg-sheet-info">
+                  <div class="rpg-char-name">Seraphine Deckard</div>
+                  <div class="rpg-char-class">
+                    Investigadora · Call of Cthulhu · 1920s
+                  </div>
+                  <div class="rpg-tags-row">
+                    <span class="rpg-t">CoC 7ª</span>
+                    <span class="rpg-t">Jornalista</span>
+                    <span
+                      class="rpg-t"
+                      style="
+                        border-color: rgba(255, 100, 100, 0.3);
+                        color: #ff8888;
+                      "
+                      >San: 45</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="rpg-attrs">
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">INT <span>85</span></div>
+                  <div class="rpg-attr-bar">
+                    <div class="rpg-attr-fill" style="width: 85%"></div>
+                  </div>
+                </div>
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">EDU <span>78</span></div>
+                  <div class="rpg-attr-bar">
+                    <div class="rpg-attr-fill" style="width: 78%"></div>
+                  </div>
+                </div>
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">APP <span>60</span></div>
+                  <div class="rpg-attr-bar">
+                    <div class="rpg-attr-fill" style="width: 60%"></div>
+                  </div>
+                </div>
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">SAN <span>45</span></div>
+                  <div class="rpg-attr-bar">
+                    <div
+                      class="rpg-attr-fill"
+                      style="
+                        width: 45%;
+                        background: linear-gradient(90deg, #880000, #ff4444);
+                      "
+                    ></div>
+                  </div>
+                </div>
+              </div>
+              <div class="rpg-spells">
+                <div
+                  style="
+                    font-size: 8px;
+                    color: var(--text3);
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    margin-bottom: 4px;
+                  "
+                >
+                  habilidades
+                </div>
+                <div class="rpg-spell-row">
+                  <span class="rpg-spell">Biblioteca</span>
+                  <span class="rpg-spell">Persuasão 70%</span>
+                  <span class="rpg-spell">Idiomas</span>
+                  <span class="rpg-spell">Fotografia</span>
+                </div>
+              </div>
+              <div class="rpg-log">
+                <span class="highlight">Fobia adquirida:</span> escuridão
+                absoluta — após o Incidente de Innsmouth ela não consegue mais
+                dormir sem luz. Sanidade
+                <span class="highlight" style="color: #ff6666">caindo</span>.
+              </div>
+            </div>
+
+            <div class="rpg-divider">✦</div>
+
+            <!-- Personagem 3: Ash-7 -->
+            <div class="rpg-sheet">
+              <div class="rpg-corner tl">✦</div>
+              <div class="rpg-corner tr">✦</div>
+              <div class="rpg-corner bl">✦</div>
+              <div class="rpg-corner br">✦</div>
+              <div class="rpg-sheet-head">
+                <div class="rpg-portrait">
+                  🗡
+                  <div class="rpg-portrait-frame"></div>
+                </div>
+                <div class="rpg-sheet-info">
+                  <div class="rpg-char-name">Ash-7 ("Sete")</div>
+                  <div class="rpg-char-class">
+                    Gunslinger Artificial · Cyberpunk RED
+                  </div>
+                  <div class="rpg-tags-row">
+                    <span class="rpg-t">CP:RED</span>
+                    <span class="rpg-t">Solo</span>
+                    <span class="rpg-t">Corpo Cromado</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rpg-attrs">
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">REF <span>9</span></div>
+                  <div class="rpg-attr-bar">
+                    <div
+                      class="rpg-attr-fill"
+                      style="
+                        width: 90%;
+                        background: linear-gradient(
+                          90deg,
+                          var(--cyan),
+                          var(--cyan2)
+                        );
+                      "
+                    ></div>
+                  </div>
+                </div>
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">BOD <span>8</span></div>
+                  <div class="rpg-attr-bar">
+                    <div
+                      class="rpg-attr-fill"
+                      style="
+                        width: 80%;
+                        background: linear-gradient(
+                          90deg,
+                          var(--cyan),
+                          var(--cyan2)
+                        );
+                      "
+                    ></div>
+                  </div>
+                </div>
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">COOL <span>7</span></div>
+                  <div class="rpg-attr-bar">
+                    <div
+                      class="rpg-attr-fill"
+                      style="
+                        width: 70%;
+                        background: linear-gradient(
+                          90deg,
+                          var(--cyan),
+                          var(--cyan2)
+                        );
+                      "
+                    ></div>
+                  </div>
+                </div>
+                <div class="rpg-attr">
+                  <div class="rpg-attr-label">TECH <span>5</span></div>
+                  <div class="rpg-attr-bar">
+                    <div
+                      class="rpg-attr-fill"
+                      style="
+                        width: 50%;
+                        background: linear-gradient(
+                          90deg,
+                          var(--cyan),
+                          var(--cyan2)
+                        );
+                      "
+                    ></div>
+                  </div>
+                </div>
+              </div>
+              <div class="rpg-spells">
+                <div
+                  style="
+                    font-size: 8px;
+                    color: var(--text3);
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    margin-bottom: 4px;
+                  "
+                >
+                  cyberware
+                </div>
+                <div class="rpg-spell-row">
+                  <span class="rpg-spell">Mantis Blades</span>
+                  <span class="rpg-spell">Neural Link</span>
+                  <span class="rpg-spell">Subdermal Armor</span>
+                  <span class="rpg-spell">Sandevistan</span>
+                </div>
+              </div>
+              <div class="rpg-log">
+                <span class="highlight">Humanidade:</span> 34 — cada implante
+                custa um pedaço. Sete ainda não sabe se é mais máquina ou gente,
+                mas a questão <span class="highlight">deixou de importar</span>.
+              </div>
+            </div>
+
+            <div class="rpg-runic-bottom">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ</div>
+          </div>
+        </div>
+        <div class="win-resize" id="resize-rpg"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════
+       APP WINDOW: GAME JAMS
+       ═══════════════════════════════════ -->
+      <div
+        class="win"
+        id="win-jams"
+        style="
+          left: 770px;
+          top: 30px;
+          width: 450px;
+          height: calc(100vh - 90px);
+          display: none;
+        "
+      >
+        <div class="win-bar" id="bar-jams">
+          <div class="win-btns">
+            <button class="win-btn win-close" onclick="closeWin('jams')">
+              ×
+            </button>
+            <button class="win-btn win-min" onclick="minWin('jams')">–</button>
+            <button class="win-btn win-max" onclick="maxWin('jams')">+</button>
+          </div>
+          <div class="win-title">GAME JAM ARCHIVE</div>
+        </div>
+        <div class="jams-app-body win-body" style="position: relative">
+          <div class="jams-topbar">
+            <div class="jams-logo">▶ JAM.LOG</div>
+            <div class="jams-coins">★ <span id="jamCoins">04</span> JAMS</div>
+          </div>
+          <div class="jams-scroll">
+            <div
+              class="jam-sprite-row"
+              style="justify-content: center; padding: 6px 0 2px"
+            >
+              <pre class="jam-sprite" style="color: var(--pink2)">
+  O
+ /|\
+ / \</pre
+              >
+              <div
+                style="
+                  font-family: var(--pixel);
+                  font-size: 6px;
+                  color: rgba(255, 102, 221, 0.4);
+                  line-height: 2;
+                "
+              >
+                PLAYER<br />HP ████░<br />SCORE: 142
+              </div>
+              <pre
+                class="jam-sprite"
+                style="color: var(--cyan2); animation-delay: 0.3s"
+              >
+  ☆
+ {|}
+  ▲</pre
+              >
+            </div>
+
+            <div class="jam-pixel-divider">·─·─·─·─·─·─·─·─·─·─·─·─·─·─·</div>
+
+            <!-- Jogo 1 -->
+            <div class="jam-pixel-card">
+              <div class="jam-card-head">
+                <div>
+                  <div class="jam-game-title">VOIDPULSE</div>
+                  <div class="jam-event-label">
+                    GMTK Game Jam 2024 · "Built to Scale"
+                  </div>
+                  <div class="jam-stars" id="stars-1"></div>
+                </div>
+                <div class="jam-rank-badge">#47</div>
+              </div>
+              <div class="jam-desc">
+                Roguelike de ritmo onde o player cresce com cada inimigo
+                derrotado até ficar grande demais para o nível — mecânica de
+                scaling literal.
+              </div>
+              <div class="jam-tech-row">
+                <span class="jam-badge">GODOT 4</span>
+                <span class="jam-badge">GDSCRIPT</span>
+                <span class="jam-badge">48H</span>
+                <span class="jam-badge">ROGUELIKE</span>
+              </div>
+            </div>
+
+            <div class="jam-pixel-divider">·─·─·─·─·─·─·─·─·─·─·─·─·─·─·</div>
+
+            <!-- Jogo 2 -->
+            <div class="jam-pixel-card">
+              <div class="jam-card-head">
+                <div>
+                  <div class="jam-game-title">STATIC DREAM</div>
+                  <div class="jam-event-label">Ludum Dare 55 · "Summoning"</div>
+                  <div class="jam-stars" id="stars-2"></div>
+                </div>
+                <div class="jam-rank-badge">#112</div>
+              </div>
+              <div class="jam-desc">
+                Invoque entidades usando padrões de ruído branco num televisor
+                antigo. Horror analógico com estética VHS degradada.
+              </div>
+              <div class="jam-tech-row">
+                <span class="jam-badge">UNITY</span>
+                <span class="jam-badge">HLSL</span>
+                <span class="jam-badge">72H</span>
+                <span class="jam-badge">HORROR</span>
+              </div>
+            </div>
+
+            <div class="jam-pixel-divider">·─·─·─·─·─·─·─·─·─·─·─·─·─·─·</div>
+
+            <!-- Jogo 3 -->
+            <div class="jam-pixel-card">
+              <div class="jam-card-head">
+                <div>
+                  <div class="jam-game-title">NULL/GATE</div>
+                  <div class="jam-event-label">
+                    Brackeys Jam 2024.1 · "Nothing"
+                  </div>
+                  <div class="jam-stars" id="stars-3"></div>
+                </div>
+                <div
+                  class="jam-rank-badge"
+                  style="
+                    color: var(--cyan2);
+                    border-color: rgba(0, 204, 255, 0.4);
+                  "
+                >
+                  #33
+                </div>
+              </div>
+              <div class="jam-desc">
+                Puzzle game em que você manipula o vazio entre objetos para
+                criar caminhos. Tudo que não existe tem peso aqui.
+              </div>
+              <div class="jam-tech-row">
+                <span class="jam-badge">GODOT 4</span>
+                <span class="jam-badge">SHADER</span>
+                <span class="jam-badge">48H</span>
+                <span class="jam-badge">PUZZLE</span>
+              </div>
+            </div>
+
+            <div class="jam-pixel-divider">·─·─·─·─·─·─·─·─·─·─·─·─·─·─·</div>
+
+            <!-- Scoreboard -->
+            <div class="jam-scoreboard">
+              <div class="jam-scoreboard-title">▶ HIGH SCORES</div>
+              <div class="jam-score-row">
+                <span class="jam-score-k">MELHOR RANK</span
+                ><span class="jam-score-v">#033</span>
+              </div>
+              <div class="jam-score-row">
+                <span class="jam-score-k">JAMS JOGADAS</span
+                ><span class="jam-score-v">004</span>
+              </div>
+              <div class="jam-score-row">
+                <span class="jam-score-k">HORAS CODANDO</span
+                ><span class="jam-score-v">168H</span>
+              </div>
+              <div class="jam-score-row">
+                <span class="jam-score-k">ENGINE FAVORITA</span
+                ><span class="jam-score-v">GODOT4</span>
+              </div>
+              <div class="jam-score-row">
+                <span class="jam-score-k">BUGS RESTANTES</span
+                ><span class="jam-score-v">∞∞∞</span>
+              </div>
+            </div>
+
+            <div class="jam-insert-coin">— INSERT COIN TO CONTINUE —</div>
+          </div>
+        </div>
+        <div class="win-resize" id="resize-jams"></div>
+      </div>
+
+      <!-- SYSTEM MONITOR WINDOW -->
+      <div
+        class="win"
+        id="win-sysmon"
+        style="left: 860px; top: 40px; width: 240px; display: none"
+      >
+        <div class="win-bar" id="bar-sysmon">
+          <div class="win-btns">
+            <button class="win-btn win-close" onclick="closeWin('sysmon')">
+              ×
+            </button>
+            <button class="win-btn win-min" onclick="minWin('sysmon')">
+              –
+            </button>
+          </div>
+          <div class="win-title">sys.monitor</div>
+        </div>
+        <div class="win-body">
+          <div class="sysmon-body">
+            <div class="smon-label">CPU</div>
+            <div class="smon-row">
+              <span class="smon-k">usage</span
+              ><span class="smon-v" id="cpu-v">34%</span>
+            </div>
+            <div class="bar-bg">
+              <div
+                class="bar-fill bar-cyan"
+                id="cpu-bar"
+                style="width: 34%"
+              ></div>
+            </div>
+            <div class="smon-label">RAM</div>
+            <div class="smon-row">
+              <span class="smon-k">used</span
+              ><span class="smon-v p" id="ram-v">8.2 GB</span>
+            </div>
+            <div class="bar-bg">
+              <div
+                class="bar-fill bar-purple"
+                id="ram-bar"
+                style="width: 51%"
+              ></div>
+            </div>
+            <div class="smon-label">NET</div>
+            <div class="smon-row">
+              <span class="smon-k">↓ dl</span
+              ><span class="smon-v" id="net-v">2.4 MB/s</span>
+            </div>
+            <div class="bar-bg">
+              <div
+                class="bar-fill bar-pink"
+                id="net-bar"
+                style="width: 24%"
+              ></div>
+            </div>
+            <div class="smon-label" style="margin-top: 12px">SISTEMA</div>
+            <div class="smon-row">
+              <span class="smon-k">uptime</span
+              ><span class="smon-v" id="uptime-v">00:00:00</span>
+            </div>
+            <div class="smon-row">
+              <span class="smon-k">kernel</span
+              ><span class="smon-v">6.7.4-arch</span>
+            </div>
+            <div class="smon-row">
+              <span class="smon-k">user</span
+              ><span class="smon-v p">n3x0s</span>
+            </div>
+            <div class="smon-row">
+              <span class="smon-k">shell</span
+              ><span class="smon-v">zsh 5.9</span>
+            </div>
+            <div class="smon-row">
+              <span class="smon-k">flags</span
+              ><span class="smon-v g">23 captured</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TERMINAL WINDOW -->
+      <div
+        class="win"
+        id="win-terminal"
+        style="
+          left: 860px;
+          top: 310px;
+          width: 360px;
+          height: 260px;
+          display: none;
+        "
+      >
+        <div class="win-bar" id="bar-terminal">
+          <div class="win-btns">
+            <button class="win-btn win-close" onclick="closeWin('terminal')">
+              ×
+            </button>
+            <button class="win-btn win-min" onclick="minWin('terminal')">
+              –
+            </button>
+          </div>
+          <div class="win-title">terminal — zsh</div>
+        </div>
+        <div class="win-body">
+          <div class="term-win-body" id="termOut">
+            <div class="term-line-t">
+              <span class="c">n3x0s</span><span class="p">@nexus</span> ~ $
+              <span class="term-cmd">neofetch --brief</span>
+            </div>
+            <div class="term-line-t term-out">OS: Arch Linux x86_64</div>
+            <div class="term-line-t term-out">Shell: zsh 5.9 / tmux 3.4</div>
+            <div class="term-line-t term-out">WM: hyprland</div>
+            <div class="term-line-t term-out">Flags: 23 | CTFs: 7</div>
+            <div class="term-line-t">
+              <span class="c">n3x0s</span><span class="p">@nexus</span> ~ $
+              <span class="term-cmd">ls writeups/</span>
+            </div>
+            <div class="term-line-t term-out">
+              <span class="kw">web/</span> <span class="g">pwn/</span>
+              <span class="p">crypto/</span> rev/
+            </div>
+            <div class="term-line-t">
+              <span class="c">n3x0s</span><span class="p">@nexus</span> ~ $
+            </div>
+            <div class="term-input-line">
+              <span class="term-prompt-txt">n3x0s@nexus ~ $</span>
+              <input
+                type="text"
+                class="term-input"
+                id="termInput"
+                placeholder="digite um comando..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="win-resize" id="resize-terminal"></div>
+      </div>
+
+      <!-- CAT WINDOW -->
+      <div
+        class="win"
+        id="win-cat"
+        style="
+          left: 860px;
+          top: 160px;
+          width: 220px;
+          height: 200px;
+          display: none;
+        "
+      >
+        <div class="win-bar" id="bar-cat">
+          <div class="win-btns">
+            <button class="win-btn win-close" onclick="closeWin('cat')">
+              ×
+            </button>
+            <button class="win-btn win-min" onclick="minWin('cat')">–</button>
+          </div>
+          <div class="win-title">n3k0.exe</div>
+        </div>
+        <div class="win-body">
+          <div class="cat-win-body">
+            <pre class="cat-ascii" id="catAscii" style="color: var(--blue3)">
+  /\_____/\
+ /  o   o  \
+( ==  ^  == )
+ )         (
+(           )
+ ( (  ) (  ) )
+(__(__)(__)))</pre
+            >
+            <div class="cat-msg" id="catMsg">segurança é minha natureza</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TASKBAR -->
+      <div id="taskbar">
+        <div class="tb-logo">NEXUS//OS</div>
+        <div class="tb-btn active" id="tbtn-main" onclick="toggleWin('main')">
+          <div class="dot"></div>
+          blog.portfolio
+        </div>
+        <div
+          class="tb-btn"
+          id="tbtn-ctf"
+          onclick="toggleWin('ctf')"
+          style="--dot-color: #44ff88"
+        >
+          <div
+            class="dot"
+            style="background: #44bb66; box-shadow: 0 0 4px #44ff88"
+          ></div>
+          ctf.writeups
+        </div>
+        <div class="tb-btn" id="tbtn-rpg" onclick="toggleWin('rpg')" style="">
+          <div
+            class="dot"
+            style="
+              background: var(--purple2);
+              box-shadow: 0 0 4px var(--purple);
+            "
+          ></div>
+          grimório.rpg
+        </div>
+        <div class="tb-btn" id="tbtn-jams" onclick="toggleWin('jams')">
+          <div
+            class="dot"
+            style="background: var(--pink2); box-shadow: 0 0 4px var(--pink)"
+          ></div>
+          game.jams
+        </div>
+        <div class="tb-btn" id="tbtn-sysmon" onclick="toggleWin('sysmon')">
+          <div class="dot"></div>
+          sys.monitor
+        </div>
+        <div class="tb-btn" id="tbtn-terminal" onclick="toggleWin('terminal')">
+          <div class="dot"></div>
+          terminal
+        </div>
+        <div class="tb-btn" id="tbtn-cat" onclick="toggleWin('cat')">
+          <div class="dot"></div>
+          n3k0
+        </div>
+        <div class="tb-right">
+          <div class="tb-status">arch linux · lv23</div>
+          <div class="tb-clock" id="tbClock">00:00:00</div>
+        </div>
+      </div>
+    </div>
+    <!-- /desktop -->
+
+    <script>
+      // ── cursor
+      const cur = document.getElementById("cursor");
+      const dot = document.getElementById("cursor-dot");
+      document.addEventListener("mousemove", (e) => {
+        cur.style.left = e.clientX + "px";
+        cur.style.top = e.clientY + "px";
+        dot.style.left = e.clientX + "px";
+        dot.style.top = e.clientY + "px";
+      });
+
+      // ── clock
+      function updateClocks() {
+        const t = new Date().toTimeString().slice(0, 8);
+        document.getElementById("tbClock").textContent = t;
+        document.getElementById("mainClock").textContent = t;
+      }
+      updateClocks();
+      setInterval(updateClocks, 1000);
+
+      // ── boot
+      window.addEventListener("load", () => {
+        const bar = document.getElementById("bootBar");
+        setTimeout(() => {
+          bar.style.width = "100%";
+        }, 100);
+        setTimeout(() => {
+          document.getElementById("boot").classList.add("fadeout");
+          setTimeout(() => document.getElementById("boot").remove(), 700);
+        }, 2400);
+
+        // init RPG pips
+        buildPips("hp-valdris", 10, 10);
+        buildPips("spell-valdris", 2, 5);
+        // init stars
+        buildStars("stars-1", 4, 5);
+        buildStars("stars-2", 3, 5);
+        buildStars("stars-3", 5, 5);
+      });
+
+      // RPG health pips
+      function buildPips(id, filled, total) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        for (let i = 0; i < total; i++) {
+          const pip = document.createElement("div");
+          pip.className = "rpg-vital-pip" + (i < filled ? " filled" : " dmg");
+          el.appendChild(pip);
+        }
+      }
+
+      // pixel stars
+      function buildStars(id, filled, total) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        for (let i = 0; i < total; i++) {
+          const s = document.createElement("span");
+          s.className = "star-pixel" + (i < filled ? " lit" : " dim");
+          s.textContent = "★";
+          el.appendChild(s);
+        }
+      }
+
+      // ── nav pages (main window)
+      const pages = ["jogos", "estudos", "sobre", "links"];
+      const paths = {
+        jogos: "jogos",
+        estudos: "estudos",
+        sobre: "sobre.txt",
+        links: "links",
+      };
+      function showPage(id) {
+        pages.forEach((p) => {
+          document.getElementById("page-" + p).classList.remove("active");
+          const item = document.querySelector(
+            ".nav-item[onclick*=\"showPage('" + p + "')\"]",
+          );
+          if (item) item.classList.remove("active");
+        });
+        document.getElementById("page-" + id).classList.add("active");
+        const item = document.querySelector(
+          ".nav-item[onclick*=\"showPage('" + id + "')\"]",
+        );
+        if (item) item.classList.add("active");
+        document.getElementById("pathSpan").textContent = paths[id] || id;
+      }
+
+      // ── window management
+      const wins = ["main", "ctf", "rpg", "jams", "sysmon", "terminal", "cat"];
+      let zBase = 10;
+      function bringToFront(id) {
+        wins.forEach((w) => {
+          const el = document.getElementById("win-" + w);
+          if (el) el.classList.remove("focused");
+        });
+        const el = document.getElementById("win-" + id);
+        if (el) {
+          el.classList.add("focused");
+          el.style.zIndex = ++zBase;
+        }
+      }
+      function openWindow(id) {
+        const el = document.getElementById("win-" + id);
+        if (!el) return;
+        el.style.display = "flex";
+        el.classList.remove("minimized");
+        bringToFront(id);
+        const btn = document.getElementById("tbtn-" + id);
+        if (btn) btn.classList.add("active");
+      }
+      function closeWin(id) {
+        const el = document.getElementById("win-" + id);
+        if (el) el.style.display = "none";
+        const btn = document.getElementById("tbtn-" + id);
+        if (btn) btn.classList.remove("active");
+      }
+      function minWin(id) {
+        const el = document.getElementById("win-" + id);
+        if (el) el.style.display = "none";
+        const btn = document.getElementById("tbtn-" + id);
+        if (btn) btn.classList.remove("active");
+      }
+      function maxWin(id) {
+        const el = document.getElementById("win-" + id);
+        if (!el) return;
+        if (el.dataset.savedStyle) {
+          el.style.cssText = el.dataset.savedStyle;
+          delete el.dataset.savedStyle;
+        } else {
+          el.dataset.savedStyle = el.style.cssText;
+          el.style.left = "0";
+          el.style.top = "0";
+          el.style.width = "100vw";
+          el.style.height = "calc(100vh - 42px)";
+          el.style.borderRadius = "0";
+        }
+      }
+      function toggleWin(id) {
+        const el = document.getElementById("win-" + id);
+        if (!el) return;
+        if (el.style.display === "none" || el.style.display === "") {
+          openWindow(id);
+        } else {
+          minWin(id);
+        }
+      }
+
+      // click to focus
+      wins.forEach((id) => {
+        const el = document.getElementById("win-" + id);
+        if (el) el.addEventListener("mousedown", () => bringToFront(id));
+      });
+
+      // ── drag
+      function makeDraggable(winId, barId) {
+        const win = document.getElementById(winId);
+        const bar = document.getElementById(barId);
+        if (!win || !bar) return;
+        let ox = 0,
+          oy = 0,
+          sx = 0,
+          sy = 0,
+          dragging = false;
+        bar.addEventListener("mousedown", (e) => {
+          if (e.target.classList.contains("win-btn")) return;
+          dragging = true;
+          sx = e.clientX;
+          sy = e.clientY;
+          ox = win.offsetLeft;
+          oy = win.offsetTop;
+          document.body.classList.add("dragging");
+          bringToFront(winId.replace("win-", ""));
+          e.preventDefault();
+        });
+        document.addEventListener("mousemove", (e) => {
+          if (!dragging) return;
+          let nx = ox + (e.clientX - sx);
+          let ny = oy + (e.clientY - sy);
+          nx = Math.max(
+            -win.offsetWidth + 60,
+            Math.min(window.innerWidth - 60, nx),
+          );
+          ny = Math.max(0, Math.min(window.innerHeight - 72, ny));
+          win.style.left = nx + "px";
+          win.style.top = ny + "px";
+        });
+        document.addEventListener("mouseup", () => {
+          dragging = false;
+          document.body.classList.remove("dragging");
+        });
+      }
+      wins.forEach((id) => makeDraggable("win-" + id, "bar-" + id));
+
+      // ── resize
+      function makeResizable(winId, handleId) {
+        const win = document.getElementById(winId);
+        const handle = document.getElementById(handleId);
+        if (!win || !handle) return;
+        let resizing = false,
+          sx = 0,
+          sy = 0,
+          sw = 0,
+          sh = 0;
+        handle.addEventListener("mousedown", (e) => {
+          resizing = true;
+          sx = e.clientX;
+          sy = e.clientY;
+          sw = win.offsetWidth;
+          sh = win.offsetHeight;
+          e.stopPropagation();
+          e.preventDefault();
+        });
+        document.addEventListener("mousemove", (e) => {
+          if (!resizing) return;
+          const nw = Math.max(280, sw + (e.clientX - sx));
+          const nh = Math.max(200, sh + (e.clientY - sy));
+          win.style.width = nw + "px";
+          win.style.height = nh + "px";
+        });
+        document.addEventListener("mouseup", () => {
+          resizing = false;
+        });
+      }
+      ["main", "ctf", "rpg", "jams", "terminal"].forEach((id) =>
+        makeResizable("win-" + id, "resize-" + id),
+      );
+
+      // ── sys monitor
+      let startTime = Date.now();
+      function updateSysmon() {
+        const cpu = Math.floor(20 + Math.random() * 40);
+        const ram = (7 + Math.random() * 3).toFixed(1);
+        const net = (1 + Math.random() * 5).toFixed(1);
+        const bar = (el) => document.getElementById(el);
+        if (bar("cpu-v")) bar("cpu-v").textContent = cpu + "%";
+        if (bar("cpu-bar")) bar("cpu-bar").style.width = cpu + "%";
+        if (bar("ram-v")) bar("ram-v").textContent = ram + " GB";
+        if (bar("ram-bar"))
+          bar("ram-bar").style.width = (parseFloat(ram) / 32) * 100 + "%";
+        if (bar("net-v")) bar("net-v").textContent = net + " MB/s";
+        if (bar("net-bar"))
+          bar("net-bar").style.width = Math.min((net / 10) * 100, 100) + "%";
+        const secs = Math.floor((Date.now() - startTime) / 1000);
+        const h = String(Math.floor(secs / 3600)).padStart(2, "0");
+        const m = String(Math.floor((secs % 3600) / 60)).padStart(2, "0");
+        const s = String(secs % 60).padStart(2, "0");
+        if (bar("uptime-v")) bar("uptime-v").textContent = `${h}:${m}:${s}`;
+      }
+      updateSysmon();
+      setInterval(updateSysmon, 2000);
+
+      // ── terminal input
+      const termInput = document.getElementById("termInput");
+      const termOut = document.getElementById("termOut");
+      const responses = {
+        whoami: "n3x0s :: lv.23 hacker // arcano",
+        ls: '<span style="color:var(--cyan2)">writeups/</span>  <span style="color:#ffcc44">rpg/</span>  <span style="color:var(--pink2)">jams/</span>  estudos/ about.txt',
+        pwd: "/home/n3x0s",
+        date: new Date().toString().slice(0, 24),
+        uname: "Linux nexus 6.7.4-arch1 x86_64 GNU/Linux",
+        help: "comandos: whoami, ls, pwd, date, uname, flags, clear",
+        flags:
+          '<span style="color:#ffcc44">FLAG{4rch_wiz4rd_l1v3s_her3}</span> [redacted × 22]',
+        clear: null,
+      };
+      if (termInput) {
+        termInput.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter") return;
+          const cmd = termInput.value.trim();
+          termInput.value = "";
+          if (!cmd) return;
+          const prompt = `<div class="term-line-t"><span class="c">n3x0s</span><span class="p">@nexus</span> ~ $ <span class="term-cmd">${cmd}</span></div>`;
+          const input = termOut.querySelector(".term-input-line");
+          const div = document.createElement("div");
+          div.innerHTML = prompt;
+          termOut.insertBefore(div, input);
+          let resp;
+          if (cmd === "clear") {
+            while (termOut.firstChild !== input)
+              termOut.removeChild(termOut.firstChild);
+            return;
+          } else if (responses[cmd]) {
+            resp = `<div class="term-line-t term-out">${responses[cmd]}</div>`;
+          } else {
+            resp = `<div class="term-line-t term-out" style="color:var(--pink2)">zsh: command not found: ${cmd}</div>`;
+          }
+          const rd = document.createElement("div");
+          rd.innerHTML = resp;
+          termOut.insertBefore(rd, input);
+          const wb = document
+            .getElementById("win-terminal")
+            .querySelector(".win-body");
+          wb.scrollTop = wb.scrollHeight;
+        });
+      }
+
+      // ── cat moods
+      const catMoods = [
+        [
+          "  /\\_____/\\\n /  o   o  \\\n( ==  ^  == )\n )         (\n(           )\n ( (  ) (  ) )\n(__(__)(__)))",
+          "segurança é minha natureza",
+        ],
+        [
+          "  /\\_____/\\\n /  - . -  \\\n( ==  z  == )\n )   zzz   (\n(   zzzzz   )\n ( (  ) (  ) )\n(__(__)(__)))",
+          "compilando sonhos...",
+        ],
+        [
+          "  /\\_____/\\\n /  * . *  \\\n( ==  !  == )\n )  EXPLOIT(\n( FLAG FOUND)\n ( (  ) (  ) )\n(__(__)(__)))",
+          "FLAG{4rch_wiz4rd}",
+        ],
+      ];
+      let catIdx = 0;
+      setInterval(() => {
+        catIdx = (catIdx + 1) % catMoods.length;
+        const [art, msg] = catMoods[catIdx];
+        const ca = document.getElementById("catAscii");
+        const cm = document.getElementById("catMsg");
+        if (ca) ca.textContent = art;
+        if (cm) cm.textContent = msg;
+      }, 4000);
+    </script>
+  </body>
+</html>
