@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>n3x0s :: terminal</title>
+    <title>h1k4ri :: terminal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&family=Cinzel:wght@400;600&family=Press+Start+2P&display=swap"
@@ -247,6 +247,247 @@
         color: var(--text3);
         letter-spacing: 1px;
       }
+      .site-controls {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-left: 12px;
+      }
+      .site-control {
+        border: 1px solid rgba(68, 85, 255, 0.25);
+        background: transparent;
+        color: var(--text2);
+        padding: 3px 6px;
+        font-family: var(--mono);
+        font-size: 9px;
+        cursor: none;
+      }
+      .site-control.active,
+      .site-control:hover {
+        color: var(--cyan2);
+        border-color: rgba(0, 204, 255, 0.45);
+        background: rgba(0, 204, 255, 0.08);
+      }
+      body.light {
+        --black: #e7edf5;
+        --bg1: #f1f5f9;
+        --bg2: #e2e8f0;
+        --bg3: #cbd5e1;
+        --bgw: rgba(247, 250, 255, 0.94);
+        --blue: #334e8a;
+        --blue2: #4563a3;
+        --text: #172033;
+        --text2: #475569;
+        --text3: #64748b;
+        --blue3: #334e8a;
+        --cyan: #087f9b;
+        --cyan2: #087f9b;
+        --cyan3: #075f74;
+        --cyandim: #b8dbe3;
+        --purple: #6840a0;
+        --purple2: #774bb5;
+        --purple3: #5b378e;
+        --pink: #b52d8e;
+        --pink2: #c23b9a;
+        --pink3: #9b277c;
+      }
+      body.light .ascii-overlay {
+        filter: invert(0) contrast(1.1);
+        mix-blend-mode: multiply;
+        opacity: 0.13;
+      }
+      body.light #taskbar,
+      body.light .win-bar,
+      body.light .sidebar {
+        background: rgba(226, 234, 246, 0.95);
+        border-color: rgba(51, 78, 138, 0.25);
+      }
+      body.light .win,
+      body.light .card,
+      body.light .about-block,
+      body.light .link-item {
+        background: rgba(247, 250, 255, 0.94);
+        border-color: rgba(51, 78, 138, 0.25);
+      }
+      body.light .main-topbar,
+      body.light .term-line,
+      body.light .stat-box {
+        background: rgba(226, 234, 246, 0.82);
+        border-color: rgba(51, 78, 138, 0.22);
+      }
+      body.light .site-control.active,
+      body.light .site-control:hover {
+        color: #075f74;
+        border-color: rgba(8, 127, 155, 0.5);
+        background: rgba(8, 127, 155, 0.1);
+      }
+      body.light .nav-item:hover {
+        color: #075f74;
+        border-color: rgba(8, 127, 155, 0.3);
+        background: rgba(8, 127, 155, 0.08);
+      }
+      body.light .nav-item.active {
+        color: #075f74;
+        border-color: rgba(8, 127, 155, 0.4);
+        background: rgba(8, 127, 155, 0.12);
+      }
+      body.light #win-ctf,
+      body.light #win-ctf .ctf-body,
+      body.light #win-ctf .fx {
+        background: rgba(248, 250, 255, 0.98);
+        color: #243047;
+      }
+      body.light #win-ctf,
+      body.light #win-ctf .fx-toolbar,
+      body.light #win-ctf .fx-filterbar,
+      body.light #win-ctf .fx-address,
+      body.light #win-ctf .fx-search,
+      body.light #win-ctf .fx-file,
+      body.light #win-ctf .fx-folder {
+        border-color: rgba(51, 78, 138, 0.25);
+      }
+      body.light #win-ctf #bar-ctf,
+      body.light #win-ctf .fx-toolbar,
+      body.light #win-ctf .fx-filterbar {
+        background: rgba(226, 234, 246, 0.96);
+      }
+      body.light #win-ctf .fx-address,
+      body.light #win-ctf .fx-search,
+      body.light #win-ctf .fx-file,
+      body.light #win-ctf .fx-folder {
+        background: rgba(255, 255, 255, 0.9);
+      }
+      body.light #win-ctf .fx-cmd,
+      body.light #win-ctf .fx-search input,
+      body.light #win-ctf .fx-file-name,
+      body.light #win-ctf .fx-folder-name {
+        color: #243047;
+      }
+      body.light #win-ctf .fx-colon,
+      body.light #win-ctf .fx-search input::placeholder {
+        color: #64748b;
+      }
+      body.light #win-rpg,
+      body.light #win-rpg .rpg-app-body,
+      body.light #win-rpg .rpg-vital,
+      body.light #win-rpg .rpg-log {
+        background: rgba(250, 248, 255, 0.98);
+        color: #302544;
+      }
+      body.light #win-rpg #bar-rpg,
+      body.light #win-rpg .rpg-app-topbar {
+        background: rgba(235, 229, 248, 0.98);
+      }
+      body.light #win-rpg .rpg-sheet {
+        background: rgba(246, 242, 253, 0.95);
+        border-color: rgba(104, 64, 160, 0.25);
+      }
+      body.light #win-rpg .rpg-char-class,
+      body.light #win-rpg .rpg-attr-label,
+      body.light #win-rpg .rpg-log,
+      body.light #win-rpg .rpg-vital-label {
+        color: #655a78;
+      }
+      body.light #win-jams,
+      body.light #win-jams .jams-app-body,
+      body.light #win-jams .jam-pixel-card,
+      body.light #win-jams .jam-scoreboard {
+        background: rgba(255, 247, 252, 0.98);
+        color: #40243a;
+      }
+      body.light #win-jams #bar-jams,
+      body.light #win-jams .jams-topbar {
+        background: rgba(247, 225, 240, 0.98);
+      }
+      body.light #win-jams .jam-desc,
+      body.light #win-jams .jam-event-label,
+      body.light #win-jams .jam-score-k {
+        color: #72546c;
+      }
+      .readme-body {
+        padding: 18px 20px;
+        overflow-y: auto;
+        color: var(--text);
+      }
+      .readme-markdown {
+        max-width: 760px;
+        line-height: 1.7;
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+      .readme-markdown h1,
+      .readme-markdown h2,
+      .readme-markdown h3 {
+        color: var(--cyan2);
+        margin: 0 0 10px;
+        letter-spacing: 1px;
+      }
+      .readme-markdown h1 {
+        font-size: 18px;
+      }
+      .readme-markdown h2 {
+        font-size: 13px;
+        margin-top: 18px;
+      }
+      .readme-markdown h3 {
+        font-size: 11px;
+        margin-top: 14px;
+      }
+      .readme-markdown p {
+        margin: 0 0 10px;
+      }
+      .readme-markdown ul {
+        padding-left: 20px;
+        margin: 0 0 10px;
+      }
+      .readme-markdown li {
+        margin-bottom: 4px;
+      }
+      .readme-markdown code {
+        color: #ffcc44;
+        background: rgba(0, 0, 0, 0.25);
+        padding: 1px 4px;
+      }
+      .readme-markdown pre {
+        overflow-x: auto;
+        padding: 10px;
+        margin: 8px 0 12px;
+        color: #ccffcc;
+        background: rgba(0, 8, 0, 0.75);
+        border: 1px solid rgba(0, 255, 65, 0.15);
+      }
+      .readme-markdown img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 10px 0;
+        border: 1px solid rgba(68, 85, 255, 0.25);
+      }
+      .readme-markdown table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 14px;
+      }
+      .readme-markdown th,
+      .readme-markdown td {
+        border: 1px solid rgba(68, 85, 255, 0.25);
+        padding: 5px 7px;
+        text-align: left;
+      }
+      .readme-markdown th {
+        color: var(--cyan2);
+        background: rgba(68, 85, 255, 0.08);
+      }
+      .readme-markdown blockquote {
+        margin: 8px 0 12px;
+        padding: 6px 10px;
+        border-left: 2px solid var(--cyan2);
+        color: var(--text2);
+        background: rgba(0, 204, 255, 0.05);
+      }
+      .readme-markdown a {
+        color: var(--cyan2);
+      }
 
       /* ── WINDOW BASE ── */
       .win {
@@ -314,6 +555,19 @@
       .win-btn:hover {
         filter: brightness(1.3);
         color: rgba(0, 0, 0, 0.5);
+      }
+      .guide-back {
+        display: none;
+        border: 1px solid rgba(0, 204, 255, 0.3);
+        background: rgba(0, 204, 255, 0.08);
+        color: var(--cyan2);
+        padding: 3px 8px;
+        font-family: var(--mono);
+        font-size: 9px;
+        cursor: none;
+      }
+      .guide-back.visible {
+        display: block;
       }
       .win-close {
         background: #ff4466;
@@ -415,6 +669,13 @@
           0 0 12px rgba(153, 51, 255, 0.3),
           inset 0 0 8px rgba(153, 51, 255, 0.1);
       }
+      .sb-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 3px;
+        display: block;
+      }
       .sb-name {
         font-size: 13px;
         color: var(--purple2);
@@ -479,7 +740,7 @@
       }
       .nav-item.page-rpg:hover {
         color: var(--purple3);
-        border-color: rgba(153, 51, 255, 0.3);
+        border-color: #9933ff4d;
         background: rgba(153, 51, 255, 0.08);
       }
       .nav-item.page-jam {
@@ -1231,6 +1492,14 @@
         position: relative;
         overflow: hidden;
       }
+      .ctf-writeup-link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+      }
+      .legacy-writeups {
+        display: none;
+      }
       .ctf-writeup::before {
         content: "";
         position: absolute;
@@ -1392,6 +1661,379 @@
         50% {
           opacity: 0.3;
         }
+      }
+
+      /* ── CTF: guia = explorador de arquivos (neon pastel) ── */
+      #win-ctf {
+        background: rgba(14, 11, 30, 0.97);
+        border-color: rgba(190, 170, 255, 0.28);
+        box-shadow:
+          0 0 0 1px rgba(190, 170, 255, 0.1),
+          0 8px 32px rgba(0, 0, 0, 0.85),
+          0 0 40px rgba(190, 170, 255, 0.06);
+      }
+      #win-ctf.focused {
+        border-color: rgba(205, 190, 255, 0.5);
+        box-shadow:
+          0 0 0 1px rgba(205, 190, 255, 0.2),
+          0 12px 48px rgba(0, 0, 0, 0.9),
+          0 0 60px rgba(190, 170, 255, 0.1);
+      }
+      #bar-ctf {
+        background: rgba(20, 16, 42, 0.95);
+        border-bottom-color: rgba(190, 170, 255, 0.22);
+      }
+      #bar-ctf .win-title {
+        color: #c9bcff;
+      }
+      .ctf-body {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+        padding: 0;
+        background: rgba(14, 11, 30, 0.97);
+        color: #e4dcff;
+        font-family: var(--mono);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+      .fx {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .fx-toolbar {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 8px;
+        background: rgba(22, 17, 46, 0.95);
+        border-bottom: 1px solid rgba(190, 170, 255, 0.18);
+      }
+      .fx-btn {
+        flex-shrink: 0;
+        width: 26px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: #c9bcff;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        cursor: none;
+        transition:
+          background 0.12s,
+          border-color 0.12s,
+          color 0.12s;
+      }
+      .fx-btn:hover:not(:disabled) {
+        color: #a8ecff;
+        background: rgba(168, 236, 255, 0.08);
+        border-color: rgba(168, 236, 255, 0.3);
+      }
+      .fx-btn:disabled {
+        opacity: 0.25;
+      }
+      /* endereço = prompt de shell */
+      .fx-address {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        padding: 3px 9px;
+        white-space: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        background: rgba(10, 8, 24, 0.9);
+        border: 1px solid rgba(190, 170, 255, 0.2);
+        border-radius: 4px;
+        font-size: 10px;
+      }
+      .fx-address::-webkit-scrollbar {
+        display: none;
+      }
+      .fx-user {
+        color: #ffb8e6;
+        flex-shrink: 0;
+      }
+      .fx-colon {
+        color: #6f69a0;
+        flex-shrink: 0;
+      }
+      .fx-dollar {
+        color: #b8ffd9;
+        flex-shrink: 0;
+        white-space: pre;
+      }
+      .fx-cmd {
+        color: #e4dcff;
+        white-space: pre;
+      }
+      .fx-cursor {
+        color: #a8ecff;
+        margin-left: 3px;
+      }
+      .fx-crumb {
+        flex-shrink: 0;
+        padding: 0 1px;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: #a8ecff;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid transparent;
+        cursor: none;
+      }
+      .fx-crumb:hover {
+        color: #fff;
+        border-bottom-color: rgba(168, 236, 255, 0.5);
+      }
+      .fx-crumb.current {
+        color: #e4dcff;
+      }
+      /* busca + filtros */
+      .fx-filterbar {
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        padding: 7px 8px 8px;
+        background: rgba(18, 14, 38, 0.9);
+        border-bottom: 1px solid rgba(190, 170, 255, 0.14);
+      }
+      .fx-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 3px 9px;
+        background: rgba(10, 8, 24, 0.9);
+        border: 1px solid rgba(190, 170, 255, 0.2);
+        border-radius: 4px;
+        transition:
+          border-color 0.12s,
+          box-shadow 0.12s;
+      }
+      .fx-search:focus-within {
+        border-color: rgba(168, 236, 255, 0.5);
+        box-shadow: 0 0 10px rgba(168, 236, 255, 0.12);
+      }
+      .fx-grep {
+        flex-shrink: 0;
+        font-size: 10px;
+        color: #ffb8e6;
+      }
+      .fx-search input {
+        flex: 1;
+        min-width: 0;
+        background: none;
+        border: none;
+        outline: none;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: #e4dcff;
+        caret-color: #a8ecff;
+        cursor: none;
+        user-select: text;
+      }
+      .fx-search input::placeholder {
+        color: #6f69a0;
+      }
+      .fx-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .fx-chip {
+        --c: #c9bcff;
+        padding: 2px 8px;
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.5px;
+        color: var(--c);
+        background: transparent;
+        border: 1px solid rgba(190, 170, 255, 0.22);
+        border-radius: 10px;
+        cursor: none;
+        transition:
+          background 0.12s,
+          border-color 0.12s;
+      }
+      .fx-chip:hover {
+        border-color: var(--c);
+      }
+      .fx-chip.active {
+        border-color: var(--c);
+        background: rgba(255, 255, 255, 0.07);
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.06);
+      }
+      /* lista */
+      .fx-cols,
+      .fx-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 110px 84px;
+        align-items: center;
+        gap: 10px;
+      }
+      .fx-cols {
+        flex-shrink: 0;
+        padding: 4px 18px;
+        font-size: 8px;
+        letter-spacing: 2px;
+        color: #6f69a0;
+        background: rgba(18, 14, 38, 0.9);
+        border-bottom: 1px solid rgba(190, 170, 255, 0.12);
+      }
+      .fx-list {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 4px 0;
+        outline: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(190, 170, 255, 0.3) transparent;
+      }
+      .fx-total {
+        padding: 2px 18px 5px;
+        font-size: 9px;
+        color: #6f69a0;
+      }
+      .fx-item {
+        padding: 5px 12px;
+        margin: 0 6px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        color: #e4dcff;
+        font-size: 11px;
+        cursor: none;
+      }
+      .fx-item:hover {
+        background: rgba(190, 170, 255, 0.07);
+        border-color: rgba(190, 170, 255, 0.16);
+      }
+      .fx-item.selected {
+        background: rgba(168, 236, 255, 0.1);
+        border-color: rgba(168, 236, 255, 0.38);
+        box-shadow: 0 0 10px rgba(168, 236, 255, 0.1);
+      }
+      .fx-name {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        min-width: 0;
+      }
+      .fx-tag {
+        flex-shrink: 0;
+        min-width: 34px;
+        font-size: 9px;
+        letter-spacing: 0.5px;
+      }
+      .fx-tag.dir {
+        color: #a8ecff;
+        font-size: 11px;
+      }
+      .fx-item.is-dir .fx-label {
+        color: #a8ecff;
+      }
+      .fx-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .fx-type,
+      .fx-info {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 9px;
+        color: #7d77a8;
+      }
+      .fx-info.h {
+        color: #ffb3c7;
+      }
+      .fx-info.m {
+        color: #fff0b8;
+      }
+      .fx-info.e {
+        color: #b8ffd9;
+      }
+      .fx-empty {
+        padding: 48px 16px;
+        text-align: center;
+        font-size: 10px;
+        color: #7d77a8;
+      }
+      /* painel de detalhes = saída do cat */
+      .fx-details {
+        flex-shrink: 0;
+        height: 114px;
+        overflow-y: auto;
+        padding: 7px 16px;
+        font-size: 10px;
+        line-height: 1.55;
+        color: #e4dcff;
+        border-top: 1px solid rgba(190, 170, 255, 0.16);
+        background: rgba(20, 16, 42, 0.92);
+        scrollbar-width: thin;
+        scrollbar-color: rgba(190, 170, 255, 0.3) transparent;
+      }
+      .fx-details .prompt {
+        color: #6f69a0;
+      }
+      .fx-details .prompt b {
+        color: #b8ffd9;
+        font-weight: normal;
+      }
+      .fx-kv {
+        display: flex;
+        gap: 10px;
+      }
+      .fx-kv .k {
+        flex-shrink: 0;
+        width: 44px;
+        color: #6f69a0;
+      }
+      .fx-kv .v {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .fx-kv .v.dim {
+        color: #9a94c4;
+      }
+      .flag-val {
+        color: #fff0b8;
+        font-weight: bold;
+        letter-spacing: 1px;
+        cursor: none;
+        text-shadow: 0 0 8px rgba(255, 240, 184, 0.22);
+      }
+      .flag-val.masked {
+        color: #cfc59c;
+        text-shadow: none;
+      }
+      .flag-hint {
+        margin-left: 8px;
+        font-weight: normal;
+        letter-spacing: 0;
+        color: #6f69a0;
+      }
+      .fx-status {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 16px;
+        font-size: 9px;
+        color: #7d77a8;
+        border-top: 1px solid rgba(190, 170, 255, 0.12);
+        background: rgba(12, 9, 26, 0.96);
+      }
+      .fx-status span:first-child {
+        color: #a8ecff;
       }
 
       /* scanning animation */
@@ -2104,7 +2746,7 @@
 
     <!-- BOOT SCREEN -->
     <div id="boot">
-      <div class="boot-logo">NEXUS//OS</div>
+      <div class="boot-logo">H1K4RI//OS</div>
       <div class="boot-sub">// personal terminal v2.4 //</div>
       <div class="boot-lines">
         <div class="boot-line">
@@ -2113,7 +2755,6 @@
         </div>
         <div class="boot-line">
           <span class="ok">[ OK ]</span> <span class="kw">memory</span> 32GB
-          DDR5 detected
         </div>
         <div class="boot-line">
           <span class="ok">[ OK ]</span> <span class="kw">net</span> interface
@@ -2124,7 +2765,7 @@
           <span class="kw">ctf-engine</span> initialized
         </div>
         <div class="boot-line">
-          <span class="ok">[ OK ]</span> <span class="kw">user</span> n3x0s
+          <span class="ok">[ OK ]</span> <span class="kw">user</span> h1k4ri
           authenticated
         </div>
         <div class="boot-line">
@@ -2147,18 +2788,6 @@
 
       <!-- Desktop Icons -->
       <div id="icons">
-        <div class="desk-icon ctf-icon" onclick="openWindow('ctf')">
-          <div class="desk-icon-img">⚡</div>
-          <div class="desk-icon-label">ctf.app</div>
-        </div>
-        <div class="desk-icon rpg-icon" onclick="openWindow('rpg')">
-          <div class="desk-icon-img">📜</div>
-          <div class="desk-icon-label">grimório</div>
-        </div>
-        <div class="desk-icon jams-icon" onclick="openWindow('jams')">
-          <div class="desk-icon-img">🕹</div>
-          <div class="desk-icon-label">game.jams</div>
-        </div>
         <div class="desk-icon" onclick="openWindow('sysmon')">
           <div class="desk-icon-img">⚙</div>
           <div class="desk-icon-label">sys.mon</div>
@@ -2203,7 +2832,12 @@
               +
             </button>
           </div>
-          <div class="win-title">n3x0s :: blog &amp; portfolio</div>
+          <button class="guide-back" id="guideBack" onclick="showMainHome()">
+            ← h1k4ri
+          </button>
+          <div class="win-title" id="mainWindowTitle">
+            h1k4ri :: blog &amp; portfolio
+          </div>
         </div>
         <div class="win-body">
           <div class="sb-wrap" style="height: 100%">
@@ -2211,33 +2845,36 @@
             <div class="sidebar">
               <div class="sb-top">
                 <div class="sb-avatar-row">
-                  <div class="sb-avatar">N</div>
+                  <div class="sb-avatar">
+                    <img src="assets/pfp.jfif" alt="Foto de perfil de h1k4ri" />
+                  </div>
                   <div>
-                    <div class="sb-name">n3x0s</div>
+                    <div class="sb-name">h1k4ri</div>
                     <div class="sb-sub">// hacker · lv.23</div>
                   </div>
                 </div>
                 <div class="sb-prompt">
-                  <span class="kw">root@nexus</span>:~/<span class="blink"
+                  <span class="kw">root@h1k4ri</span>:~/<span class="blink"
                     >█</span
                   >
                 </div>
               </div>
               <div class="sb-nav">
-                <div class="sb-sec">// apps</div>
+                <div class="sb-sec">// guias da h1k4ri</div>
                 <div
                   class="nav-item"
-                  onclick="openWindow('ctf')"
-                  style="color: #44bb66"
+                  onclick="openGuide('ctf')"
+                  style="color: #ff6666"
                 >
-                  <span class="nav-prompt" style="color: #226633">⚡</span>
-                  ctf-writeups
+                  <span class="nav-prompt" style="color: #aa3333">⚐</span>
+                  offsec portfólio
                 </div>
-                <div class="nav-item page-rpg" onclick="openWindow('rpg')">
-                  <span class="nav-prompt">📜</span> personagens-rpg
+                <div class="nav-item page-rpg" onclick="openGuide('rpg')">
+                  <span class="nav-prompt" style="color: #9933ff4d">⚔</span>
+                  guia grimório
                 </div>
-                <div class="nav-item page-jam" onclick="openWindow('jams')">
-                  <span class="nav-prompt">🕹</span> game-jams
+                <div class="nav-item page-jam" onclick="openGuide('jams')">
+                  <span class="nav-prompt">⬡</span> guia game jams
                 </div>
                 <div class="sb-sec">// páginas</div>
                 <div class="nav-item active" onclick="showPage('jogos')">
@@ -2387,7 +3024,7 @@
                   <div class="about-block">
                     <div class="about-title">// whoami</div>
                     <div class="about-text">
-                      Oi — eu sou <span class="hl">n3x0s</span>, estudante de
+                      Oi — eu sou <span class="hl">h1k4ri</span>, estudante de
                       <span class="hl">segurança da informação</span> e
                       entusiasta de sistemas.<br /><br />
                       Passo meu tempo resolvendo <span class="hl">CTFs</span>,
@@ -2450,7 +3087,7 @@
                   </div>
                   <div class="term-line" style="margin-top: 16px">
                     <span class="kw">$</span> curl
-                    <span class="str">https://n3x0s.neocities.org</span>
+                    <span class="str">https://h1k4ri.neocities.org</span>
                     <span class="blink" style="color: var(--cyan)">_</span>
                   </div>
                 </div>
@@ -2483,192 +3120,182 @@
             <button class="win-btn win-min" onclick="minWin('ctf')">–</button>
             <button class="win-btn win-max" onclick="maxWin('ctf')">+</button>
           </div>
-          <div class="win-title">root@nexus :: ctf-writeups</div>
+          <div class="win-title">root@h1k4ri :: ctf-writeups</div>
         </div>
         <div class="ctf-body win-body">
-          <div class="ctf-topbar">
-            <div class="ctf-target">TARGET: <span>10.10.14.23</span></div>
-            <div class="ctf-status-row">
-              <div class="ctf-status">
-                VPN: <span class="v">CONNECTED</span>
-              </div>
-              <div class="ctf-status">RANK: <span class="v">#142</span></div>
+          <div class="fx" id="fx">
+            <div class="fx-toolbar">
+              <button
+                class="fx-btn"
+                id="fxBack"
+                type="button"
+                title="Voltar / sair da busca"
+                disabled
+              >
+                ←
+              </button>
+              <button
+                class="fx-btn"
+                id="fxForward"
+                type="button"
+                title="Avançar (Alt+→)"
+                disabled
+              >
+                →
+              </button>
+              <button
+                class="fx-btn"
+                id="fxUp"
+                type="button"
+                title="Subir um nível (Backspace)"
+                disabled
+              >
+                ↑
+              </button>
+              <div class="fx-address" id="fxAddress"></div>
+            </div>
+            <div class="fx-filterbar">
+              <label class="fx-search">
+                <span class="fx-grep">grep -i</span>
+                <input
+                  id="fxSearch"
+                  type="text"
+                  placeholder="buscar writeups...  ( / )"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </label>
+              <div class="fx-chips" id="fxChips"></div>
+            </div>
+            <div class="fx-cols" id="fxCols">
+              <span>NOME</span><span>PLATAFORMA</span><span>INFO</span>
+            </div>
+            <div
+              class="fx-list"
+              id="fxList"
+              tabindex="0"
+              role="listbox"
+              aria-label="Arquivos"
+            >
+              <div class="fx-empty">sincronizando readmes...</div>
+            </div>
+            <div class="fx-details" id="fxDetails"></div>
+            <div class="fx-status">
+              <span id="fxCount">0 itens</span>
+              <span id="repoStatus">sincronizando...</span>
             </div>
           </div>
-          <div class="ctf-scan-bar-wrap"><div class="ctf-scan-bar"></div></div>
-          <div class="ctf-scroll">
-            <div class="ctf-section">
-              <div class="ctf-section-head">// writeups recentes</div>
 
-              <!-- writeup 1 -->
-              <div class="ctf-writeup" style="--accent-ctf: var(--cyan2)">
-                <div class="ctf-writeup-head">
-                  <div>
-                    <div class="ctf-tag web">[ WEB ]</div>
-                    <div class="ctf-title">
-                      SQL Injection bypass em WAF customizado
-                    </div>
-                    <div class="ctf-meta">
-                      <span>HTB :: WebChall</span><span>2025-01-14</span
-                      ><span>12 min read</span>
-                    </div>
-                  </div>
-                  <div class="ctf-diff h">HARD</div>
-                </div>
-                <div class="ctf-cmd-block">
-                  <div>
-                    <span class="ctf-prompt"
-                      ><span class="u">n3x0s</span><span class="at">@</span
-                      ><span class="host">hack</span> $</span
-                    >
-                    <span class="ctf-cmd-text"
-                      >sqlmap -u "https://target/api" --tamper=space2comment
-                      --risk=3</span
-                    >
-                  </div>
-                  <div class="ctf-output warn">
-                    [!] WAF detectado — ativando evasão avançada...
-                  </div>
-                  <div class="ctf-output">
-                    [ ] testando payload: ' OR 1=1-- comentado
-                  </div>
-                  <div class="ctf-output flag">
-                    FLAG{w4f_byp4ss_m4st3r_1337}
-                  </div>
-                </div>
+          <!-- dados estáticos (usados só se o GitHub estiver offline) -->
+          <div id="staticWriteups" style="display: none">
+            <a
+              class="ctf-writeup ctf-writeup-link"
+              href="https://github.com/eh1k4ri/offsec-notes/blob/main/ctf/cylab-picoctf/criptography/easy/13/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="ctf-tag cry">[ CRYPTO ]</div>
+              <div class="ctf-title">Cylab - 13</div>
+              <div class="ctf-meta">
+                <span>picoCTF</span><span>Easy</span><span>ROT13</span>
               </div>
-
-              <!-- writeup 2 -->
-              <div class="ctf-writeup" style="--accent-ctf: var(--pink2)">
-                <div class="ctf-writeup-head">
-                  <div>
-                    <div class="ctf-tag pwn">[ PWN ]</div>
-                    <div class="ctf-title">
-                      Buffer overflow com proteção ASLR + stack canary
-                    </div>
-                    <div class="ctf-meta">
-                      <span>picoCTF :: BinExp</span><span>2025-01-07</span
-                      ><span>8 min read</span>
-                    </div>
-                  </div>
-                  <div class="ctf-diff m">MED</div>
-                </div>
-                <div class="ctf-cmd-block">
-                  <div>
-                    <span class="ctf-prompt"
-                      ><span class="u">n3x0s</span><span class="at">@</span
-                      ><span class="host">hack</span> $</span
-                    >
-                    <span class="ctf-cmd-text"
-                      >python3 exploit.py | nc target 4444</span
-                    >
-                  </div>
-                  <div class="ctf-output">
-                    crafting ROP chain... [gadget @ 0x401337]
-                  </div>
-                  <div class="ctf-output">canary leak: 0xdeadbeef00000000</div>
-                  <div class="ctf-output flag">FLAG{r0p_ch41n_byp4ss_4slr}</div>
-                </div>
+              <div class="ctf-output flag">
+                picoCTF{not_too_bad_of_a_problem}
               </div>
-
-              <!-- writeup 3 -->
-              <div class="ctf-writeup" style="--accent-ctf: #ffcc44">
-                <div class="ctf-writeup-head">
-                  <div>
-                    <div class="ctf-tag cry">[ CRYPTO ]</div>
-                    <div class="ctf-title">
-                      RSA fraco — fatoração de módulo com Fermat
-                    </div>
-                    <div class="ctf-meta">
-                      <span>CTFtime :: Crypto</span><span>2024-12-30</span
-                      ><span>5 min read</span>
-                    </div>
-                  </div>
-                  <div class="ctf-diff e">EASY</div>
-                </div>
-                <div class="ctf-cmd-block">
-                  <div>
-                    <span class="ctf-prompt"
-                      ><span class="u">n3x0s</span><span class="at">@</span
-                      ><span class="host">hack</span> $</span
-                    >
-                    <span class="ctf-cmd-text"
-                      >python3 fermat_factor.py -n 0x[módulo_rsa]</span
-                    >
-                  </div>
-                  <div class="ctf-output">
-                    p =
-                    3347807169895689878604416984821269081770479498371376856...
-                  </div>
-                  <div class="ctf-output">
-                    q =
-                    3347807169895689878604416984821269081770479498371376856...
-                  </div>
-                  <div class="ctf-output flag">FLAG{f3rm4t_f4ct0r1ng_ez}</div>
-                </div>
+            </a>
+            <a
+              class="ctf-writeup ctf-writeup-link"
+              href="https://github.com/eh1k4ri/offsec-notes/blob/main/ctf/cylab-picoctf/criptography/easy/interencdec/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="ctf-tag cry">[ CRYPTO ]</div>
+              <div class="ctf-title">Cylab - interencdec</div>
+              <div class="ctf-meta">
+                <span>picoCTF</span><span>Easy</span
+                ><span>Base64 · Caesar</span>
               </div>
-
-              <!-- writeup 4 -->
-              <div class="ctf-writeup" style="--accent-ctf: var(--purple3)">
-                <div class="ctf-writeup-head">
-                  <div>
-                    <div class="ctf-tag rev">[ REV ]</div>
-                    <div class="ctf-title">
-                      Engenharia reversa de executável obfuscado com UPX
-                    </div>
-                    <div class="ctf-meta">
-                      <span>TFC :: Rev</span><span>2024-12-12</span
-                      ><span>15 min read</span>
-                    </div>
-                  </div>
-                  <div class="ctf-diff h">HARD</div>
-                </div>
-                <div class="ctf-cmd-block">
-                  <div>
-                    <span class="ctf-prompt"
-                      ><span class="u">n3x0s</span><span class="at">@</span
-                      ><span class="host">hack</span> $</span
-                    >
-                    <span class="ctf-cmd-text"
-                      >upx -d ./binary && ghidra --headless ./binary</span
-                    >
-                  </div>
-                  <div class="ctf-output">desempacotando UPX... [OK]</div>
-                  <div class="ctf-output">
-                    decompilando... função main @ 0x08048450
-                  </div>
-                  <div class="ctf-output flag">FLAG{upx_unp4ck_r3v3rs3d}</div>
-                </div>
+              <div class="ctf-output flag">
+                picoCTF{caesar_d3cr9pt3d_b204adc6}
               </div>
-            </div>
-
-            <!-- stats -->
-            <div class="ctf-section">
-              <div class="ctf-section-head">// estatísticas</div>
-              <div class="ctf-stats-row">
-                <div class="ctf-stat-box">
-                  <div class="ctf-stat-n">23</div>
-                  <div class="ctf-stat-l">flags</div>
-                </div>
-                <div class="ctf-stat-box">
-                  <div class="ctf-stat-n">7</div>
-                  <div class="ctf-stat-l">competições</div>
-                </div>
-                <div class="ctf-stat-box">
-                  <div class="ctf-stat-n">1º</div>
-                  <div class="ctf-stat-l">melhor pos.</div>
-                </div>
+            </a>
+            <a
+              class="ctf-writeup ctf-writeup-link"
+              href="https://github.com/eh1k4ri/offsec-notes/blob/main/ctf/cylab-picoctf/criptography/easy/mod26/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="ctf-tag cry">[ CRYPTO ]</div>
+              <div class="ctf-title">Cylab - Mod 26</div>
+              <div class="ctf-meta">
+                <span>picoCTF</span><span>Easy</span><span>ROT13</span>
               </div>
-            </div>
-
-            <div class="ctf-scan-line">
-              <div class="ctf-scan-dot"></div>
-              <span
-                >scanning active :: n3x0s@nexus ~/ writeups/latest.md | grep
-                "flag{.*}"</span
-              >
-              <span class="blink" style="color: #44ff88">█</span>
-            </div>
+              <div class="ctf-output flag">
+                picoCTF{next_time_I'll_try_2_rounds_of_rot13_45559abd}
+              </div>
+            </a>
+            <a
+              class="ctf-writeup ctf-writeup-link"
+              href="https://github.com/eh1k4ri/offsec-notes/blob/main/ctf/cylab-picoctf/criptography/easy/the-numbers/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="ctf-tag cry">[ CRYPTO ]</div>
+              <div class="ctf-title">Cylab - The Numbers</div>
+              <div class="ctf-meta">
+                <span>picoCTF</span><span>Easy</span
+                ><span>Alphabet mapping</span>
+              </div>
+              <div class="ctf-output flag">picoctf{thenumbersmason}</div>
+            </a>
+            <a
+              class="ctf-writeup ctf-writeup-link"
+              href="https://github.com/eh1k4ri/offsec-notes/blob/main/ctf/cylab-picoctf/criptography/medium/mini-rsa/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="ctf-tag cry">[ CRYPTO ]</div>
+              <div class="ctf-title">Cylab - Mini RSA</div>
+              <div class="ctf-meta">
+                <span>picoCTF 2021</span><span>Medium</span
+                ><span>Low exponent</span>
+              </div>
+              <div class="ctf-output flag">
+                picoCTF{e_sh0u1d_b3_lArg3r_92f4d5a5}
+              </div>
+            </a>
+            <a
+              class="ctf-writeup ctf-writeup-link"
+              href="https://github.com/eh1k4ri/offsec-notes/blob/main/ctf/cylab-picoctf/web/easy/old-sessions/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="ctf-tag web">[ WEB ]</div>
+              <div class="ctf-title">Cylab - Old Sessions</div>
+              <div class="ctf-meta">
+                <span>picoCTF</span><span>Easy</span
+                ><span>Broken sessions</span>
+              </div>
+              <div class="ctf-output flag">
+                picoCTF{s3t_s3ss10n_3xp1rat10n5_51c526ab}
+              </div>
+            </a>
+            <a
+              class="ctf-writeup ctf-writeup-link"
+              href="https://github.com/eh1k4ri/offsec-notes/blob/main/labs/htb/meow/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="ctf-tag web">[ LAB ]</div>
+              <div class="ctf-title">HTB - Starting Point - Meow</div>
+              <div class="ctf-meta">
+                <span>Hack The Box</span><span>Very Easy</span
+                ><span>Linux · Telnet</span>
+              </div>
+              <div class="ctf-output flag">
+                b40abdfe23665f766f9c61ecba8a4c19
+              </div>
+            </a>
           </div>
         </div>
         <div class="win-resize" id="resize-ctf"></div>
@@ -3249,7 +3876,7 @@
             </div>
             <div class="smon-row">
               <span class="smon-k">user</span
-              ><span class="smon-v p">n3x0s</span>
+              ><span class="smon-v p">h1k4ri</span>
             </div>
             <div class="smon-row">
               <span class="smon-k">shell</span
@@ -3289,7 +3916,7 @@
         <div class="win-body">
           <div class="term-win-body" id="termOut">
             <div class="term-line-t">
-              <span class="c">n3x0s</span><span class="p">@nexus</span> ~ $
+              <span class="c">h1k4ri</span><span class="p">@h1k4ri</span> ~ $
               <span class="term-cmd">neofetch --brief</span>
             </div>
             <div class="term-line-t term-out">OS: Arch Linux x86_64</div>
@@ -3297,7 +3924,7 @@
             <div class="term-line-t term-out">WM: hyprland</div>
             <div class="term-line-t term-out">Flags: 23 | CTFs: 7</div>
             <div class="term-line-t">
-              <span class="c">n3x0s</span><span class="p">@nexus</span> ~ $
+              <span class="c">h1k4ri</span><span class="p">@h1k4ri</span> ~ $
               <span class="term-cmd">ls writeups/</span>
             </div>
             <div class="term-line-t term-out">
@@ -3305,10 +3932,10 @@
               <span class="p">crypto/</span> rev/
             </div>
             <div class="term-line-t">
-              <span class="c">n3x0s</span><span class="p">@nexus</span> ~ $
+              <span class="c">h1k4ri</span><span class="p">@h1k4ri</span> ~ $
             </div>
             <div class="term-input-line">
-              <span class="term-prompt-txt">n3x0s@nexus ~ $</span>
+              <span class="term-prompt-txt">h1k4ri@h1k4ri ~ $</span>
               <input
                 type="text"
                 class="term-input"
@@ -3360,41 +3987,42 @@
         </div>
       </div>
 
+      <!-- README WINDOW -->
+      <div
+        class="win"
+        id="win-readme"
+        style="
+          left: 180px;
+          top: 50px;
+          width: 720px;
+          height: calc(100vh - 110px);
+          display: none;
+        "
+      >
+        <div class="win-bar" id="bar-readme">
+          <div class="win-btns">
+            <button class="win-btn win-close" onclick="closeWin('readme')">
+              ×
+            </button>
+            <button class="win-btn win-min" onclick="minWin('readme')">
+              –
+            </button>
+            <button class="win-btn win-max" onclick="maxWin('readme')">
+              +
+            </button>
+          </div>
+          <div class="win-title" id="readmeTitle">README</div>
+        </div>
+        <div class="readme-body win-body" id="readmeBody"></div>
+        <div class="win-resize" id="resize-readme"></div>
+      </div>
+
       <!-- TASKBAR -->
       <div id="taskbar">
-        <div class="tb-logo">NEXUS//OS</div>
+        <div class="tb-logo">H1K4RI//OS</div>
         <div class="tb-btn active" id="tbtn-main" onclick="toggleWin('main')">
           <div class="dot"></div>
           blog.portfolio
-        </div>
-        <div
-          class="tb-btn"
-          id="tbtn-ctf"
-          onclick="toggleWin('ctf')"
-          style="--dot-color: #44ff88"
-        >
-          <div
-            class="dot"
-            style="background: #44bb66; box-shadow: 0 0 4px #44ff88"
-          ></div>
-          ctf.writeups
-        </div>
-        <div class="tb-btn" id="tbtn-rpg" onclick="toggleWin('rpg')" style="">
-          <div
-            class="dot"
-            style="
-              background: var(--purple2);
-              box-shadow: 0 0 4px var(--purple);
-            "
-          ></div>
-          grimório.rpg
-        </div>
-        <div class="tb-btn" id="tbtn-jams" onclick="toggleWin('jams')">
-          <div
-            class="dot"
-            style="background: var(--pink2); box-shadow: 0 0 4px var(--pink)"
-          ></div>
-          game.jams
         </div>
         <div class="tb-btn" id="tbtn-sysmon" onclick="toggleWin('sysmon')">
           <div class="dot"></div>
@@ -3410,6 +4038,30 @@
         </div>
         <div class="tb-right">
           <div class="tb-status">arch linux · lv23</div>
+          <div class="site-controls">
+            <button
+              class="site-control active"
+              id="lang-en"
+              onclick="setLanguage('en')"
+            >
+              EN
+            </button>
+            <button
+              class="site-control"
+              id="lang-pt"
+              onclick="setLanguage('pt')"
+            >
+              PT
+            </button>
+            <button
+              class="site-control"
+              id="theme-toggle"
+              onclick="toggleTheme()"
+              title="Alternar tema"
+            >
+              ☼
+            </button>
+          </div>
           <div class="tb-clock" id="tbClock">00:00:00</div>
         </div>
       </div>
@@ -3479,6 +4131,985 @@
         }
       }
 
+      // ═══════════════════════════════════════════
+      // ── CTF: explorador de arquivos (estilo desktop)
+      // ═══════════════════════════════════════════
+      const explorer = {
+        root: null,
+        all: [], // todos os writeups (para busca e filtros)
+        path: [], // pastas atuais a partir da raiz
+        back: [],
+        forward: [],
+        selected: null,
+        query: "",
+        kind: null, // null = navegar por pastas | "all" | categoria
+      };
+      const KIND_META = {
+        crypto: { tag: "CRY", label: "crypto", color: "#fff0b8" },
+        web: { tag: "WEB", label: "web", color: "#a8ecff" },
+        pwn: { tag: "PWN", label: "pwn", color: "#ffb8e6" },
+        rev: { tag: "REV", label: "rev", color: "#d6c4ff" },
+        lab: { tag: "LAB", label: "labs", color: "#b8ffd9" },
+        misc: { tag: "MSC", label: "outros", color: "#c9bcff" },
+      };
+      function kindOf(w) {
+        const path = (w.path || "").toLowerCase();
+        const cat = (w.category || "").toLowerCase();
+        if (/(^|\/)labs\//.test(path)) return "lab";
+        if (/cript|crypt/.test(cat + " " + path)) return "crypto";
+        if (/web/.test(cat) || /(^|\/)web\//.test(path)) return "web";
+        if (/pwn|binary|exploit/.test(cat + " " + path)) return "pwn";
+        if (/\brev|reverse/.test(cat) || /(^|\/)rev/.test(path)) return "rev";
+        return "misc";
+      }
+      const FX_ROOT_NAME = "offsec-notes";
+      const fxCoarse = window.matchMedia("(pointer: coarse)").matches;
+
+      // Sync README files from the public repository into the CTF explorer.
+      async function loadRepoWriteups() {
+        const status = document.getElementById("repoStatus");
+        if (!status) return;
+
+        const apiUrl =
+          "https://api.github.com/repos/eh1k4ri/offsec-notes/git/trees/main?recursive=1";
+        try {
+          const treeResponse = await fetch(apiUrl, {
+            headers: { Accept: "application/vnd.github+json" },
+          });
+          if (!treeResponse.ok) throw new Error("GitHub tree request failed");
+          const tree = await treeResponse.json();
+          const readmePaths = tree.tree
+            .filter(
+              (item) =>
+                item.type === "blob" &&
+                /(^|\/)README\.md$/i.test(item.path) &&
+                item.path !== "README.md",
+            )
+            .map((item) => item.path);
+          const writeups = await Promise.all(
+            readmePaths.map(async (path) => {
+              const response = await fetch(
+                "https://raw.githubusercontent.com/eh1k4ri/offsec-notes/main/" +
+                  path,
+              );
+              if (!response.ok) throw new Error("README request failed");
+              const markdown = await response.text();
+              const ptResponse = await fetch(
+                "https://raw.githubusercontent.com/eh1k4ri/offsec-notes/main/" +
+                  path.replace(/README\.md$/i, "README.pt-BR.md"),
+              );
+              const ptMarkdown = ptResponse.ok ? await ptResponse.text() : "";
+              return parseWriteup(path, markdown, ptMarkdown);
+            }),
+          );
+
+          const validWriteups = writeups.filter(Boolean);
+          if (!validWriteups.length) throw new Error("No writeups found");
+
+          initExplorer(validWriteups);
+          status.textContent = "23 flags · 7 CTFs";
+        } catch (error) {
+          const fallback = staticWriteupsFromDom();
+          if (fallback.length) {
+            initExplorer(fallback);
+          } else {
+            document.getElementById("fxList").innerHTML =
+              '<div class="fx-empty">não foi possível carregar os writeups.</div>';
+          }
+          status.textContent = "offline :: cache local";
+          status.style.color = "#fff0b8";
+        }
+      }
+
+      // Fallback offline: lê os cards estáticos escondidos no HTML.
+      function staticWriteupsFromDom() {
+        return [
+          ...document.querySelectorAll("#staticWriteups .ctf-writeup-link"),
+        ]
+          .map((card) => {
+            const match = card.href.match(/\/blob\/main\/(.+)$/i);
+            if (!match) return null;
+            const meta = [...card.querySelectorAll(".ctf-meta span")].map((s) =>
+              s.textContent.trim(),
+            );
+            const tag = card.querySelector(".ctf-tag");
+            const flag = card.querySelector(".flag");
+            return {
+              title: card.querySelector(".ctf-title").textContent.trim(),
+              category: tag ? tag.textContent.replace(/[[\]]/g, "").trim() : "",
+              difficulty: meta[1] || "",
+              platform: meta[0] || "",
+              flag: flag ? flag.textContent.trim() : "",
+              summary: meta[2] || "",
+              path: decodeURIComponent(match[1]),
+              url: card.href,
+            };
+          })
+          .filter(Boolean);
+      }
+
+      function parseWriteup(path, markdown, ptMarkdown = "") {
+        const titleMatch = markdown.match(/^#\s+(.+)$/m);
+        if (!titleMatch) return null;
+        const metadata = (label) => {
+          const match = markdown.match(
+            new RegExp("\\|\\s*" + label + "\\s*\\|\\s*([^|\\n]+)", "i"),
+          );
+          return match ? match[1].trim().replace(/\s+/g, " ") : "";
+        };
+        const sectionText = (heading) => {
+          const match = markdown.match(
+            new RegExp("##\\s+" + heading + "[\\s\\S]*?(?=\\n##\\s|$)", "i"),
+          );
+          return match
+            ? match[0]
+                .replace(/^##[^\n]*\n?/, "")
+                .replace(/[#>*`|[\]()-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim()
+            : "";
+        };
+        const category = metadata("Category") || "Offensive Security";
+        const difficulty = metadata("Difficulty") || "Completed";
+        const platform =
+          metadata("Platform") ||
+          (path.includes("labs/") ? "Hack The Box" : "picoCTF");
+        const flagMatch = markdown.match(
+          /(?:picoCTF|FLAG)\{[^}\n]+\}|\b[a-f0-9]{32}\b/i,
+        );
+        const flag = flagMatch ? flagMatch[0] : "flag documented in README";
+        const summary =
+          sectionText("Overview") ||
+          sectionText("Challenge") ||
+          sectionText("Analysis");
+        return {
+          title: titleMatch[1].trim(),
+          category,
+          difficulty,
+          platform,
+          flag,
+          summary: summary.slice(0, 150) + (summary.length > 150 ? "..." : ""),
+          path,
+          markdown,
+          ptMarkdown,
+        };
+      }
+
+      // ── árvore de pastas/arquivos
+      function newDir(name) {
+        return { type: "dir", name, children: new Map() };
+      }
+
+      function buildExplorerTree(writeups) {
+        const root = newDir(FX_ROOT_NAME);
+        writeups.forEach((writeup) => {
+          const parts = writeup.path.split("/").filter(Boolean);
+          const fileName = parts.pop();
+          let node = root;
+          parts.forEach((part) => {
+            if (!node.children.has(part)) node.children.set(part, newDir(part));
+            node = node.children.get(part);
+          });
+          node.children.set(fileName, {
+            type: "file",
+            name: fileName,
+            writeup,
+          });
+        });
+        return root;
+      }
+
+      function currentDir() {
+        let node = explorer.root;
+        for (const part of explorer.path) {
+          const next = node && node.children.get(part);
+          if (!next || next.type !== "dir") return explorer.root;
+          node = next;
+        }
+        return node;
+      }
+
+      function countFiles(node) {
+        if (node.type === "file") return 1;
+        return [...node.children.values()].reduce(
+          (total, child) => total + countFiles(child),
+          0,
+        );
+      }
+
+      function plural(n, one, many) {
+        return n + " " + (n === 1 ? one : many);
+      }
+
+      function isFiltering() {
+        return Boolean(explorer.query.trim() || explorer.kind);
+      }
+      function clearFilter() {
+        explorer.query = "";
+        explorer.kind = null;
+        const input = document.getElementById("fxSearch");
+        if (input) input.value = "";
+      }
+
+      // Pastas "de passagem" (só uma subpasta) viram um item só (a/b/c) e uma
+      // pasta que só tem o README.md vira o próprio writeup.
+      function resolveEntry(key, node, collapse) {
+        const segs = [key];
+        while (collapse && node.type === "dir" && node.children.size === 1) {
+          const [childKey, child] = [...node.children.entries()][0];
+          if (child.type === "file") {
+            return {
+              key: segs.join("/"),
+              segs,
+              node: child,
+              kind: "writeup",
+              label: child.writeup.title,
+            };
+          }
+          segs.push(childKey);
+          node = child;
+        }
+        if (node.type === "file") {
+          return {
+            key: segs.join("/"),
+            segs,
+            node,
+            kind: "writeup",
+            label: node.writeup.title,
+          };
+        }
+        return {
+          key: segs.join("/"),
+          segs,
+          node,
+          kind: "dir",
+          label: segs.join("/"),
+        };
+      }
+
+      function browseEntries() {
+        const dir = currentDir();
+        const atRoot = explorer.path.length === 0;
+        const preferred = ["labs", "ctf"];
+        return [...dir.children.entries()]
+          .map(([key, node]) => resolveEntry(key, node, !atRoot))
+          .sort((a, b) => {
+            if (a.kind !== b.kind) return a.kind === "dir" ? -1 : 1;
+            if (atRoot && a.kind === "dir") {
+              const ia = preferred.indexOf(a.key);
+              const ib = preferred.indexOf(b.key);
+              if (ia !== -1 || ib !== -1) {
+                return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+              }
+            }
+            return a.label.localeCompare(b.label, undefined, { numeric: true });
+          });
+      }
+
+      function searchEntries() {
+        const terms = explorer.query.toLowerCase().split(/\s+/).filter(Boolean);
+        return explorer.all
+          .filter((w) => {
+            if (
+              explorer.kind &&
+              explorer.kind !== "all" &&
+              w.kind !== explorer.kind
+            )
+              return false;
+            const hay = [
+              w.title,
+              w.category,
+              w.platform,
+              w.difficulty,
+              w.path,
+              w.summary,
+              w.kind,
+            ]
+              .join(" ")
+              .toLowerCase();
+            return terms.every((term) => hay.includes(term));
+          })
+          .map((w) => ({
+            key: w.path,
+            segs: [w.path],
+            node: { type: "file", name: "README.md", writeup: w },
+            kind: "writeup",
+            label: w.title,
+          }))
+          .sort((a, b) =>
+            a.label.localeCompare(b.label, undefined, { numeric: true }),
+          );
+      }
+
+      function getEntries() {
+        return isFiltering() ? searchEntries() : browseEntries();
+      }
+      function findEntry(key) {
+        return getEntries().find((entry) => entry.key === key);
+      }
+
+      // ── navegação
+      function navigateTo(path, remember = true) {
+        clearFilter();
+        if (remember) {
+          explorer.back.push(explorer.path);
+          explorer.forward = [];
+        }
+        explorer.path = path;
+        explorer.selected = null;
+        renderExplorer();
+      }
+      function fxGoBack() {
+        if (isFiltering()) {
+          clearFilter();
+          explorer.selected = null;
+          renderExplorer();
+          return;
+        }
+        if (!explorer.back.length) return;
+        explorer.forward.push(explorer.path);
+        explorer.path = explorer.back.pop();
+        explorer.selected = null;
+        renderExplorer();
+      }
+      function fxGoForward() {
+        if (!explorer.forward.length) return;
+        clearFilter();
+        explorer.back.push(explorer.path);
+        explorer.path = explorer.forward.pop();
+        explorer.selected = null;
+        renderExplorer();
+      }
+      function fxGoUp() {
+        if (isFiltering()) {
+          clearFilter();
+          explorer.selected = null;
+          renderExplorer();
+          return;
+        }
+        if (!explorer.path.length) return;
+        const leaving = explorer.path[explorer.path.length - 1];
+        navigateTo(explorer.path.slice(0, -1));
+        explorer.selected = leaving; // a pasta de onde saímos fica selecionada
+        updateSelection();
+      }
+
+      function openEntry(key) {
+        const entry = findEntry(key);
+        if (!entry) return;
+        if (entry.kind === "dir") {
+          navigateTo([...explorer.path, ...entry.segs]);
+          return;
+        }
+        const w = entry.node.writeup;
+        if (w.markdown) openReadme(w);
+        else if (w.url) window.open(w.url, "_blank", "noopener,noreferrer");
+      }
+
+      function selectEntry(key) {
+        explorer.selected = key;
+        updateSelection();
+      }
+
+      function updateSelection() {
+        const list = document.getElementById("fxList");
+        [...list.querySelectorAll(".fx-item")].forEach((item) => {
+          const isSel = item.dataset.key === explorer.selected;
+          item.classList.toggle("selected", isSel);
+          item.setAttribute("aria-selected", String(isSel));
+          if (isSel) item.scrollIntoView({ block: "nearest" });
+        });
+        renderDetails();
+      }
+
+      // ── renderização
+      function renderAddress() {
+        const address = document.getElementById("fxAddress");
+        address.replaceChildren();
+        const add = (cls, text) => {
+          const el = document.createElement("span");
+          el.className = cls;
+          el.textContent = text;
+          address.appendChild(el);
+          return el;
+        };
+        const addCrumb = (label, path, isCurrent) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fx-crumb" + (isCurrent ? " current" : "");
+          btn.textContent = label;
+          btn.addEventListener("click", () => {
+            if (!isCurrent) navigateTo(path);
+          });
+          address.appendChild(btn);
+        };
+        add("fx-user", "h1k4ri@offsec");
+        add("fx-colon", ":");
+        if (isFiltering()) {
+          add("fx-crumb current", "~");
+          add("fx-dollar", "$ ");
+          const q = explorer.query.trim();
+          add(
+            "fx-cmd",
+            "grep -ri" +
+              (q ? ' "' + q + '"' : "") +
+              (explorer.kind && explorer.kind !== "all"
+                ? " --kind=" + explorer.kind
+                : ""),
+          );
+        } else {
+          addCrumb("~", [], explorer.path.length === 0);
+          explorer.path.forEach((part, index) => {
+            addCrumb(
+              "/" + part,
+              explorer.path.slice(0, index + 1),
+              index === explorer.path.length - 1,
+            );
+          });
+          add("fx-dollar", " $");
+          add("fx-cursor blink", "█");
+        }
+        address.scrollLeft = address.scrollWidth;
+      }
+
+      function renderChips() {
+        const box = document.getElementById("fxChips");
+        box.replaceChildren();
+        const counts = {};
+        explorer.all.forEach((w) => {
+          counts[w.kind] = (counts[w.kind] || 0) + 1;
+        });
+        const active =
+          explorer.kind || (explorer.query.trim() ? "all" : "folders");
+        const add = (id, label, color, onClick) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fx-chip" + (active === id ? " active" : "");
+          btn.style.setProperty("--c", color);
+          btn.textContent = label;
+          btn.addEventListener("click", onClick);
+          box.appendChild(btn);
+        };
+        const pick = (kind) => () => {
+          explorer.kind = explorer.kind === kind ? null : kind;
+          explorer.selected = null;
+          renderExplorer();
+        };
+        add("folders", "pastas", "#c9bcff", () => {
+          clearFilter();
+          explorer.selected = null;
+          renderExplorer();
+        });
+        add("all", "todos " + explorer.all.length, "#e4dcff", pick("all"));
+        ["crypto", "web", "pwn", "rev", "lab", "misc"]
+          .filter((kind) => counts[kind])
+          .forEach((kind) => {
+            const meta = KIND_META[kind];
+            add(kind, meta.label + " " + counts[kind], meta.color, pick(kind));
+          });
+      }
+
+      function createFxItem(entry) {
+        const item = document.createElement("div");
+        item.className = "fx-item" + (entry.kind === "dir" ? " is-dir" : "");
+        item.dataset.key = entry.key;
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", "false");
+
+        const name = document.createElement("span");
+        name.className = "fx-name";
+        const tag = document.createElement("span");
+        tag.className = "fx-tag";
+        const label = document.createElement("span");
+        label.className = "fx-label";
+        const type = document.createElement("span");
+        type.className = "fx-type";
+        const info = document.createElement("span");
+        info.className = "fx-info";
+
+        if (entry.kind === "dir") {
+          tag.classList.add("dir");
+          tag.textContent = "▸";
+          label.textContent = entry.label + "/";
+          type.textContent = "dir";
+          info.textContent = plural(countFiles(entry.node), "item", "itens");
+          item.title = "~/" + [...explorer.path, ...entry.segs].join("/");
+        } else {
+          const w = entry.node.writeup;
+          const meta = KIND_META[w.kind] || KIND_META.misc;
+          const diff = (w.difficulty || "").toLowerCase();
+          tag.textContent = "[" + meta.tag + "]";
+          tag.style.color = meta.color;
+          label.textContent = entry.label;
+          type.textContent = w.platform || "—";
+          info.textContent = "● " + (w.difficulty || "—");
+          info.classList.add(
+            diff.includes("hard") ? "h" : diff.includes("medium") ? "m" : "e",
+          );
+          item.title = "~/" + w.path;
+        }
+
+        name.append(tag, label);
+        item.append(name, type, info);
+        item.addEventListener("click", () => {
+          selectEntry(entry.key);
+          if (fxCoarse) openEntry(entry.key);
+        });
+        item.addEventListener("dblclick", () => openEntry(entry.key));
+        return item;
+      }
+
+      function maskFlag(flag) {
+        if (!/[{}]|^[a-f0-9]{32}$/i.test(flag)) return flag;
+        const brace = flag.match(/^([^{]*\{)(.*)(\}.*)$/);
+        if (brace) {
+          return (
+            brace[1] +
+            "█".repeat(Math.min(12, Math.max(6, brace[2].length))) +
+            brace[3]
+          );
+        }
+        return flag.slice(0, 4) + "█".repeat(12);
+      }
+
+      function renderDetails() {
+        const box = document.getElementById("fxDetails");
+        box.replaceChildren();
+        const entry = explorer.selected ? findEntry(explorer.selected) : null;
+        const line = (html, cls) => {
+          const el = document.createElement("div");
+          if (cls) el.className = cls;
+          el.innerHTML = html;
+          box.appendChild(el);
+          return el;
+        };
+        const kv = (key, value, cls) => {
+          const row = document.createElement("div");
+          row.className = "fx-kv";
+          const k = document.createElement("span");
+          k.className = "k";
+          k.textContent = key;
+          const v = document.createElement("span");
+          v.className = "v" + (cls ? " " + cls : "");
+          v.textContent = value;
+          row.append(k, v);
+          box.appendChild(row);
+          return v;
+        };
+        if (!entry) {
+          line(
+            "<b>#</b> dica: <b>/</b> busca · duplo clique abre · <b>Backspace</b> sobe um nível · setas navegam"
+              .replace(/<b>/g, "<span style='color:#a8ecff'>")
+              .replace(/<\/b>/g, "</span>"),
+            "prompt",
+          );
+          return;
+        }
+        if (entry.kind === "dir") {
+          const dirPath = "~/" + [...explorer.path, ...entry.segs].join("/");
+          const p = line("", "prompt");
+          p.textContent = "$ ls -la " + dirPath + "/";
+          kv("dir", entry.label + "/");
+          kv("itens", plural(countFiles(entry.node), "writeup", "writeups"));
+          return;
+        }
+        const w = entry.node.writeup;
+        const meta = KIND_META[w.kind] || KIND_META.misc;
+        const p = line("", "prompt");
+        p.textContent = "$ cat ~/" + w.path;
+        kv("title", w.title);
+        kv(
+          "meta",
+          [w.platform, w.difficulty, meta.label].filter(Boolean).join(" · "),
+          "dim",
+        );
+        if (w.flag) {
+          const real = w.flag;
+          const flagEl = kv("flag", maskFlag(real), "flag-val masked");
+          if (maskFlag(real) !== real) {
+            const hint = document.createElement("span");
+            hint.className = "flag-hint";
+            hint.textContent = "(clique para revelar)";
+            flagEl.after(hint);
+            let shown = false;
+            flagEl.addEventListener("click", () => {
+              shown = !shown;
+              flagEl.textContent = shown ? real : maskFlag(real);
+              flagEl.classList.toggle("masked", !shown);
+              hint.textContent = shown
+                ? "(clique para ocultar)"
+                : "(clique para revelar)";
+            });
+          } else {
+            flagEl.classList.remove("masked");
+          }
+        }
+        if (w.summary) kv("nota", w.summary, "dim");
+      }
+
+      function renderExplorer() {
+        const list = document.getElementById("fxList");
+        list.replaceChildren();
+        const filtering = isFiltering();
+        const entries = getEntries();
+
+        document.getElementById("fxBack").disabled =
+          !filtering && !explorer.back.length;
+        document.getElementById("fxForward").disabled =
+          !explorer.forward.length;
+        document.getElementById("fxUp").disabled =
+          !filtering && !explorer.path.length;
+
+        if (!entries.length) {
+          const empty = document.createElement("div");
+          empty.className = "fx-empty";
+          empty.textContent = filtering
+            ? "nenhum resultado :: tente outro termo ou limpe os filtros"
+            : "Esta pasta está vazia.";
+          list.appendChild(empty);
+        } else {
+          const total = document.createElement("div");
+          total.className = "fx-total";
+          total.textContent = filtering
+            ? "# " + plural(entries.length, "resultado", "resultados")
+            : "total " + entries.length;
+          list.appendChild(total);
+          entries.forEach((entry) => list.appendChild(createFxItem(entry)));
+        }
+        document.getElementById("fxCount").textContent = filtering
+          ? plural(entries.length, "resultado", "resultados")
+          : plural(entries.length, "item", "itens");
+        renderAddress();
+        renderChips();
+        updateSelection();
+      }
+
+      function fxMoveSelection(step) {
+        const entries = getEntries();
+        if (!entries.length) return;
+        const index = entries.findIndex(
+          (entry) => entry.key === explorer.selected,
+        );
+        const next =
+          index === -1
+            ? step > 0
+              ? 0
+              : entries.length - 1
+            : Math.min(entries.length - 1, Math.max(0, index + step));
+        selectEntry(entries[next].key);
+      }
+
+      function initExplorer(writeups) {
+        writeups.forEach((w) => {
+          w.kind = kindOf(w);
+        });
+        explorer.all = writeups;
+        explorer.root = buildExplorerTree(writeups);
+        explorer.path = [];
+        explorer.back = [];
+        explorer.forward = [];
+        explorer.selected = null;
+        clearFilter();
+        renderExplorer();
+      }
+
+      (function bindExplorer() {
+        const $ = (id) => document.getElementById(id);
+        const search = $("fxSearch");
+        $("fxBack").addEventListener("click", fxGoBack);
+        $("fxForward").addEventListener("click", fxGoForward);
+        $("fxUp").addEventListener("click", fxGoUp);
+        search.addEventListener("input", () => {
+          explorer.query = search.value;
+          explorer.selected = null;
+          renderExplorer();
+        });
+        $("fxList").addEventListener("click", (event) => {
+          if (event.target.id === "fxList") {
+            explorer.selected = null;
+            updateSelection();
+          }
+        });
+        $("fx").addEventListener("keydown", (event) => {
+          if (event.target === search) {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              if (search.value) {
+                search.value = "";
+                explorer.query = "";
+                explorer.selected = null;
+                renderExplorer();
+              } else {
+                $("fxList").focus();
+              }
+            } else if (event.key === "ArrowDown" || event.key === "Enter") {
+              event.preventDefault();
+              $("fxList").focus();
+              if (!explorer.selected) fxMoveSelection(1);
+            }
+            return;
+          }
+          if (event.key === "/") {
+            event.preventDefault();
+            search.focus();
+            search.select();
+          } else if (event.key === "Escape" && isFiltering()) {
+            event.preventDefault();
+            fxGoBack();
+          } else if (event.altKey && event.key === "ArrowLeft") {
+            event.preventDefault();
+            fxGoBack();
+          } else if (event.altKey && event.key === "ArrowRight") {
+            event.preventDefault();
+            fxGoForward();
+          } else if (event.key === "Backspace") {
+            event.preventDefault();
+            fxGoUp();
+          } else if (event.key === "Enter" && explorer.selected) {
+            event.preventDefault();
+            openEntry(explorer.selected);
+          } else if (event.key === "ArrowDown") {
+            event.preventDefault();
+            fxMoveSelection(1);
+          } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            fxMoveSelection(-1);
+          }
+        });
+        renderAddress();
+        renderChips();
+        renderDetails();
+      })();
+
+      loadRepoWriteups();
+
+      let siteLanguage = "en";
+      let activeReadme = null;
+      function setLanguage(language) {
+        siteLanguage = language;
+        document
+          .getElementById("lang-en")
+          .classList.toggle("active", language === "en");
+        document
+          .getElementById("lang-pt")
+          .classList.toggle("active", language === "pt");
+        if (activeReadme) renderReadme(activeReadme);
+      }
+      function toggleTheme() {
+        document.body.classList.toggle("light");
+        localStorage.setItem(
+          "h1k4ri-theme",
+          document.body.classList.contains("light") ? "light" : "dark",
+        );
+      }
+      function openReadme(writeup) {
+        activeReadme = writeup;
+        renderReadme(writeup);
+        openWindow("readme");
+      }
+      function renderReadme(writeup) {
+        const markdown =
+          siteLanguage === "pt" && writeup.ptMarkdown
+            ? writeup.ptMarkdown
+            : writeup.markdown;
+        document.getElementById("readmeTitle").textContent =
+          (siteLanguage === "pt" && writeup.ptMarkdown ? "PT :: " : "EN :: ") +
+          writeup.title;
+        document.getElementById("readmeBody").innerHTML =
+          '<article class="readme-markdown">' +
+          markdownToHtml(markdown, writeup.path) +
+          "</article>";
+      }
+      function markdownToHtml(markdown, readmePath = "") {
+        const escapeHtml = (value) =>
+          value
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+        const rawBaseUrl =
+          "https://raw.githubusercontent.com/eh1k4ri/offsec-notes/main/";
+        const baseUrl = readmePath
+          ? new URL(readmePath, rawBaseUrl).href.replace(/[^/]+$/, "")
+          : rawBaseUrl;
+        const resolveUrl = (value) => {
+          const trimmed = value.trim();
+          if (!trimmed || trimmed.startsWith("#")) return "";
+          try {
+            const resolved = new URL(trimmed, baseUrl);
+            return ["http:", "https:", "mailto:"].includes(resolved.protocol)
+              ? escapeHtml(resolved.href)
+              : "";
+          } catch (error) {
+            return "";
+          }
+        };
+        const inlineMarkdown = (value) => {
+          let html = escapeHtml(value);
+          html = html.replace(
+            /!\[([^\]]*)\]\(([^)]+)\)/g,
+            (match, alt, url) => {
+              const resolved = resolveUrl(url);
+              return resolved
+                ? '<img src="' +
+                    resolved +
+                    '" alt="' +
+                    alt +
+                    '" loading="lazy">'
+                : alt;
+            },
+          );
+          html = html.replace(
+            /\[([^\]]+)\]\(([^)]+)\)/g,
+            (match, label, url) => {
+              const resolved = resolveUrl(url);
+              return resolved
+                ? '<a href="' +
+                    resolved +
+                    '" target="_blank" rel="noopener noreferrer">' +
+                    label +
+                    "</a>"
+                : label;
+            },
+          );
+          html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+          html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+          html = html.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+          html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+          html = html.replace(/_([^_]+)_/g, "<em>$1</em>");
+          return html;
+        };
+        const lines = markdown.split(/\r?\n/);
+        const output = [];
+        let inCode = false;
+        let code = [];
+        let paragraph = [];
+        let inList = false;
+        let inTable = false;
+        const flushParagraph = () => {
+          if (paragraph.length) {
+            output.push("<p>" + inlineMarkdown(paragraph.join(" ")) + "</p>");
+            paragraph = [];
+          }
+        };
+        const closeList = () => {
+          if (inList) {
+            output.push("</ul>");
+            inList = false;
+          }
+        };
+        const closeTable = () => {
+          if (inTable) {
+            output.push("</tbody></table>");
+            inTable = false;
+          }
+        };
+        lines.forEach((line) => {
+          if (line.trim().startsWith("```")) {
+            if (inCode) {
+              output.push("<pre>" + escapeHtml(code.join("\n")) + "</pre>");
+              code = [];
+            }
+            flushParagraph();
+            closeList();
+            closeTable();
+            inCode = !inCode;
+            return;
+          }
+          if (inCode) {
+            code.push(line);
+            return;
+          }
+          const heading = line.match(/^(#{1,3})\s+(.+)$/);
+          if (heading) {
+            flushParagraph();
+            closeList();
+            closeTable();
+            output.push(
+              "<h" +
+                heading[1].length +
+                ">" +
+                inlineMarkdown(heading[2]) +
+                "</h" +
+                heading[1].length +
+                ">",
+            );
+            return;
+          }
+          if (/^\s*[-*]\s+/.test(line)) {
+            flushParagraph();
+            closeTable();
+            if (!inList) {
+              output.push("<ul>");
+              inList = true;
+            }
+            output.push(
+              "<li>" +
+                inlineMarkdown(line.replace(/^\s*[-*]\s+/, "")) +
+                "</li>",
+            );
+            return;
+          }
+          if (/^\s*>\s?/.test(line)) {
+            flushParagraph();
+            closeList();
+            closeTable();
+            output.push(
+              "<blockquote>" +
+                inlineMarkdown(line.replace(/^\s*>\s?/, "")) +
+                "</blockquote>",
+            );
+            return;
+          }
+          if (/^\s*\|.*\|\s*$/.test(line)) {
+            flushParagraph();
+            closeList();
+            const cells = line
+              .trim()
+              .replace(/^\||\|$/g, "")
+              .split("|")
+              .map((cell) => cell.trim());
+            if (/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/.test(line))
+              return;
+            if (!inTable) {
+              output.push(
+                "<table><tbody><tr>" +
+                  cells
+                    .map((cell) => "<th>" + inlineMarkdown(cell) + "</th>")
+                    .join("") +
+                  "</tr>",
+              );
+              inTable = true;
+            } else {
+              output.push(
+                "<tr>" +
+                  cells
+                    .map((cell) => "<td>" + inlineMarkdown(cell) + "</td>")
+                    .join("") +
+                  "</tr>",
+              );
+            }
+            return;
+          }
+          if (!line.trim()) {
+            flushParagraph();
+            closeList();
+            closeTable();
+            return;
+          }
+          closeList();
+          closeTable();
+          paragraph.push(line.trim());
+        });
+        if (inCode)
+          output.push("<pre>" + escapeHtml(code.join("\n")) + "</pre>");
+        flushParagraph();
+        closeList();
+        closeTable();
+        return output.join("");
+      }
+      if (localStorage.getItem("h1k4ri-theme") === "light")
+        document.body.classList.add("light");
+
       // ── nav pages (main window)
       const pages = ["jogos", "estudos", "sobre", "links"];
       const paths = {
@@ -3488,6 +5119,7 @@
         links: "links",
       };
       function showPage(id) {
+        if (activeGuide) showMainHome();
         pages.forEach((p) => {
           document.getElementById("page-" + p).classList.remove("active");
           const item = document.querySelector(
@@ -3504,7 +5136,40 @@
       }
 
       // ── window management
-      const wins = ["main", "ctf", "rpg", "jams", "sysmon", "terminal", "cat"];
+      const wins = [
+        "main",
+        "ctf",
+        "rpg",
+        "jams",
+        "sysmon",
+        "terminal",
+        "cat",
+        "readme",
+      ];
+      const mainWindow = document.getElementById("win-main");
+      const mainWindowBody = mainWindow.querySelector(".win-body");
+      const mainHome = mainWindowBody.querySelector(".sb-wrap");
+      const mainArea = mainHome.querySelector(".main-area");
+      const mainAreaTopbar = mainArea.querySelector(".main-topbar");
+      const mainAreaBody = mainArea.querySelector(".main-body");
+      const guideBack = document.getElementById("guideBack");
+      const mainWindowTitle = document.getElementById("mainWindowTitle");
+      const guideBodies = {
+        ctf: document.querySelector("#win-ctf .ctf-body"),
+        rpg: document.querySelector("#win-rpg .rpg-app-body"),
+        jams: document.querySelector("#win-jams .jams-app-body"),
+      };
+      const guideWindows = {
+        ctf: document.getElementById("win-ctf"),
+        rpg: document.getElementById("win-rpg"),
+        jams: document.getElementById("win-jams"),
+      };
+      const guideTitles = {
+        ctf: "h1k4ri :: guia ctf-writeups",
+        rpg: "h1k4ri :: guia grimório",
+        jams: "h1k4ri :: guia game jams",
+      };
+      let activeGuide = null;
       let zBase = 10;
       function bringToFront(id) {
         wins.forEach((w) => {
@@ -3517,9 +5182,45 @@
           el.style.zIndex = ++zBase;
         }
       }
+      function openGuide(id) {
+        const body = guideBodies[id];
+        const guideWindow = guideWindows[id];
+        if (!body || !guideWindow) return;
+        if (activeGuide && activeGuide !== id) showMainHome();
+        mainAreaTopbar.style.display = "none";
+        mainAreaBody.style.display = "none";
+        mainArea.appendChild(body);
+        body.style.display = id === "ctf" ? "flex" : "block";
+        mainWindowTitle.textContent = guideTitles[id];
+        guideBack.classList.add("visible");
+        activeGuide = id;
+        bringToFront("main");
+        if (id === "ctf") {
+          const fxList = document.getElementById("fxList");
+          if (fxList) fxList.focus({ preventScroll: true });
+        }
+      }
+      function showMainHome() {
+        if (activeGuide) {
+          const body = guideBodies[activeGuide];
+          const guideWindow = guideWindows[activeGuide];
+          body.style.display = "";
+          guideWindow.insertBefore(
+            body,
+            guideWindow.querySelector(".win-resize"),
+          );
+        }
+        mainAreaTopbar.style.display = "flex";
+        mainAreaBody.style.display = "block";
+        mainWindowTitle.textContent = "h1k4ri :: blog & portfolio";
+        guideBack.classList.remove("visible");
+        activeGuide = null;
+        bringToFront("main");
+      }
       function openWindow(id) {
         const el = document.getElementById("win-" + id);
         if (!el) return;
+        if (id === "main" && activeGuide) showMainHome();
         el.style.display = "flex";
         el.classList.remove("minimized");
         bringToFront(id);
@@ -3556,6 +5257,10 @@
       function toggleWin(id) {
         const el = document.getElementById("win-" + id);
         if (!el) return;
+        if (id === "main" && activeGuide) {
+          showMainHome();
+          return;
+        }
         if (el.style.display === "none" || el.style.display === "") {
           openWindow(id);
         } else {
@@ -3639,7 +5344,7 @@
           resizing = false;
         });
       }
-      ["main", "ctf", "rpg", "jams", "terminal"].forEach((id) =>
+      ["main", "ctf", "rpg", "jams", "terminal", "readme"].forEach((id) =>
         makeResizable("win-" + id, "resize-" + id),
       );
 
@@ -3671,11 +5376,11 @@
       const termInput = document.getElementById("termInput");
       const termOut = document.getElementById("termOut");
       const responses = {
-        whoami: "n3x0s :: lv.23 hacker // arcano",
+        whoami: "h1k4ri :: lv.23 hacker // arcano",
         ls: '<span style="color:var(--cyan2)">writeups/</span>  <span style="color:#ffcc44">rpg/</span>  <span style="color:var(--pink2)">jams/</span>  estudos/ about.txt',
-        pwd: "/home/n3x0s",
+        pwd: "/home/h1k4ri",
         date: new Date().toString().slice(0, 24),
-        uname: "Linux nexus 6.7.4-arch1 x86_64 GNU/Linux",
+        uname: "Linux h1k4ri 6.7.4-arch1 x86_64 GNU/Linux",
         help: "comandos: whoami, ls, pwd, date, uname, flags, clear",
         flags:
           '<span style="color:#ffcc44">FLAG{4rch_wiz4rd_l1v3s_her3}</span> [redacted × 22]',
@@ -3687,7 +5392,7 @@
           const cmd = termInput.value.trim();
           termInput.value = "";
           if (!cmd) return;
-          const prompt = `<div class="term-line-t"><span class="c">n3x0s</span><span class="p">@nexus</span> ~ $ <span class="term-cmd">${cmd}</span></div>`;
+          const prompt = `<div class="term-line-t"><span class="c">h1k4ri</span><span class="p">@h1k4ri</span> ~ $ <span class="term-cmd">${cmd}</span></div>`;
           const input = termOut.querySelector(".term-input-line");
           const div = document.createElement("div");
           div.innerHTML = prompt;

@@ -1,0 +1,141 @@
+/* ═══ COLE NO FIM DO <style> ═══ */
+
+/* ── ícones: coluna à esquerda ── */
+#icons {
+  left: 18px;
+  right: auto;
+  top: 18px;
+  gap: 14px;
+}
+#icons .desk-icon {
+  width: 74px;
+  opacity: 1;
+  gap: 6px;
+  animation: iconFloat 3.6s ease-in-out infinite;
+}
+#icons .desk-icon:nth-child(2n) { animation-delay: -1.2s; }
+#icons .desk-icon:nth-child(3n) { animation-delay: -2.4s; }
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+#icons .desk-icon .desk-icon-img {
+  position: relative;
+  overflow: hidden;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  font-size: 0;
+  border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent);
+  background:
+    radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--c) 24%, #0a0a26), #06061a 78%);
+  box-shadow:
+    0 0 16px color-mix(in srgb, var(--c) 28%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--c) 14%, transparent);
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+#icons .desk-icon .desk-icon-img svg {
+  width: 40px;
+  height: 42px;
+  color: var(--c);
+  filter: drop-shadow(0 0 4px var(--c));
+  transition: transform 0.2s;
+}
+/* brilho holográfico que varre o ícone no hover */
+#icons .desk-icon .desk-icon-img::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 102, 221, 0.35) 47%,
+    rgba(68, 221, 255, 0.35) 53%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.6s;
+  pointer-events: none;
+}
+#icons .desk-icon:hover .desk-icon-img {
+  transform: translateY(-2px) scale(1.06);
+  border-color: var(--c);
+  box-shadow:
+    0 0 26px color-mix(in srgb, var(--c) 55%, transparent),
+    inset 0 0 16px color-mix(in srgb, var(--c) 25%, transparent);
+}
+#icons .desk-icon:hover .desk-icon-img::after { transform: translateX(120%); }
+#icons .desk-icon:hover .desk-icon-img svg { transform: scale(1.08) rotate(-3deg); }
+#icons .desk-icon:active .desk-icon-img { transform: scale(0.95); }
+
+#icons .desk-icon .desk-icon-label {
+  font-family: var(--vt);
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  color: color-mix(in srgb, var(--c) 70%, #fff);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--c) 60%, transparent), 1px 1px 0 #000;
+}
+
+.spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── acabamento "tela de computador" ── */
+/* vinheta + brilho de CRT por cima de tudo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 10, 0.55) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px);
+  animation: crtFlicker 6s steps(1) infinite;
+}
+@keyframes crtFlicker {
+  0%, 100% { opacity: 1; }
+  47% { opacity: 1; }
+  48% { opacity: 0.92; }
+  49% { opacity: 1; }
+}
+
+/* papel de parede: névoa neon sutil */
+#desktop {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(153, 51, 255, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(0, 204, 255, 0.10), transparent 45%),
+    radial-gradient(circle at 70% 15%, rgba(255, 51, 204, 0.07), transparent 40%),
+    var(--black);
+}
+
+/* janelas: animação ao abrir + barra de título mais polida */
+.win { animation: winPop 0.22s ease-out; }
+@keyframes winPop {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.win-bar {
+  background: linear-gradient(180deg, rgba(20, 20, 52, 0.95), rgba(10, 10, 30, 0.95));
+}
+.win-btn { box-shadow: 0 0 6px currentColor; }
+.win-close { box-shadow: 0 0 6px #ff4466; }
+.win-min   { box-shadow: 0 0 6px #ffcc00; }
+.win-max   { box-shadow: 0 0 6px #44ff88; }
+
+/* taskbar com brilho holográfico na borda */
+#taskbar {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, #4455ff, #bb55ff, #ff66dd, #44ddff, #4455ff) 1;
+  box-shadow: 0 -6px 24px rgba(68, 85, 255, 0.12);
+}
+.tb-logo {
+  background: linear-gradient(90deg, #99aaff, #ff88dd, #88eeff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

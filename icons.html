@@ -1,0 +1,104 @@
+<!-- ═══ SVG compartilhado (cole logo antes do <div id="icons">) ═══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff66dd" />
+      <stop offset=".35" stop-color="#99aaff" />
+      <stop offset=".7" stop-color="#44ddff" />
+      <stop offset="1" stop-color="#bb88ff" />
+    </linearGradient>
+    <!-- brilho de 4 pontas -->
+    <path id="sp" d="M0-4 1.1-1.1 4 0 1.1 1.1 0 4-1.1 1.1-4 0-1.1-1.1Z" />
+    <!-- cabeça do gato (contorno grosso) -->
+    <path id="head" d="M10 32 L11 9 L26 19 Q32 17.5 38 19 L53 9 L54 32 Q55 52 32 53 Q9 52 10 32Z"
+          fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" />
+    <!-- patinhas -->
+    <g id="paws" fill="none" stroke="currentColor" stroke-width="3">
+      <circle cx="23" cy="61" r="4.5" />
+      <circle cx="41" cy="61" r="4.5" />
+    </g>
+    <!-- olhos holográficos com estrela -->
+    <g id="eyes">
+      <ellipse cx="23" cy="33" rx="6.5" ry="5.5" fill="url(#holo)" stroke="#fff" stroke-opacity=".8" stroke-width="1.5" />
+      <ellipse cx="41" cy="33" rx="6.5" ry="5.5" fill="url(#holo)" stroke="#fff" stroke-opacity=".8" stroke-width="1.5" />
+      <use href="#sp" transform="translate(23 33) scale(1.1)" fill="#2a1a7a" />
+      <use href="#sp" transform="translate(41 33) scale(1.1)" fill="#2a1a7a" />
+    </g>
+  </defs>
+</svg>
+
+<!-- ═══ ÍCONES (substitui o <div id="icons"> inteiro) ═══ -->
+<div id="icons">
+  <!-- ctf.app -->
+  <div class="desk-icon ctf-icon" style="--c:#3dffa0" onclick="openWindow('ctf')">
+    <div class="desk-icon-img">
+      <svg viewBox="0 0 64 68">
+        <use href="#head" /><use href="#paws" /><use href="#eyes" />
+        <path d="M44 34 L58 42 L51 43.5 L55 51 L51.5 52.5 L47.5 45 L43 49Z"
+              fill="#eafff3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      </svg>
+    </div>
+    <div class="desk-icon-label">ctf.app</div>
+  </div>
+
+  <!-- grimório -->
+  <div class="desk-icon rpg-icon" style="--c:#b066ff" onclick="openWindow('rpg')">
+    <div class="desk-icon-img">
+      <svg viewBox="0 0 64 68">
+        <use href="#head" /><use href="#paws" /><use href="#eyes" />
+        <use href="#sp" transform="translate(8 9) scale(1.4)" fill="#dd88ff" />
+        <use href="#sp" transform="translate(57 14)" fill="#ffaaee" />
+        <use href="#sp" transform="translate(6 50) scale(.9)" fill="#88eeff" />
+      </svg>
+    </div>
+    <div class="desk-icon-label">grimório</div>
+  </div>
+
+  <!-- game.jams -->
+  <div class="desk-icon jams-icon" style="--c:#ff55d0" onclick="openWindow('jams')">
+    <div class="desk-icon-img">
+      <svg viewBox="0 0 64 68">
+        <use href="#head" /><use href="#paws" /><use href="#eyes" />
+        <path d="M20 38 q-1 6 0 9 a2 2 0 0 0 4 0 q1-3 0-9Z" fill="url(#holo)" />
+        <path d="M39 38 q-1 8 0 12 a2 2 0 0 0 4 0 q1-4 0-12Z" fill="url(#holo)" />
+        <use href="#sp" transform="translate(57 10)" fill="#ffcc44" />
+      </svg>
+    </div>
+    <div class="desk-icon-label">game.jams</div>
+  </div>
+
+  <!-- sys.mon -->
+  <div class="desk-icon" style="--c:#44ddff" onclick="openWindow('sysmon')">
+    <div class="desk-icon-img">
+      <svg viewBox="0 0 64 68">
+        <ellipse class="spin" cx="32" cy="34" rx="29" ry="28" fill="none" stroke="#44ddff"
+                 stroke-width="1.5" stroke-dasharray="4 5" opacity=".75" />
+        <use href="#head" /><use href="#paws" /><use href="#eyes" />
+      </svg>
+    </div>
+    <div class="desk-icon-label">sys.mon</div>
+  </div>
+
+  <!-- terminal -->
+  <div class="desk-icon" style="--c:#6f7bff" onclick="openWindow('terminal')">
+    <div class="desk-icon-img">
+      <svg viewBox="0 0 64 68">
+        <use href="#head" /><use href="#paws" /><use href="#eyes" />
+        <text x="32" y="48" text-anchor="middle" font-family="monospace" font-size="9"
+              font-weight="700" fill="currentColor">&gt;_</text>
+      </svg>
+    </div>
+    <div class="desk-icon-label">terminal</div>
+  </div>
+
+  <!-- n3k0 (versão contorno vazio, como na referência) -->
+  <div class="desk-icon" style="--c:#99aaff" onclick="openWindow('cat')">
+    <div class="desk-icon-img">
+      <svg viewBox="0 0 64 68">
+        <use href="#head" /><use href="#paws" />
+        <use href="#sp" transform="translate(32 61) scale(1.3)" fill="#fff" />
+      </svg>
+    </div>
+    <div class="desk-icon-label">n3k0</div>
+  </div>
+</div>
